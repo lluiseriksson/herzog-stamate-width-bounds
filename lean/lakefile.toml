@@ -1,0 +1,12 @@
+name = "HerzogStamate"
+defaultTargets = ["HerzogStamate", "AuditAxioms"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "HerzogStamate"
+
+[[lean_exe]]
+name = "AuditAxioms"
+root = "AuditAxioms"
