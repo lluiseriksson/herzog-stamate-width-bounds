@@ -383,7 +383,7 @@ def verify_exact_chains():
                 M = ellipse_floor(M, w)
             else:
                 rhs = (M ** (r - 1)) * fact(r) * (1 + (t1_max - 1) * w)
-                lo, hi = 1, M * t1_max + 1
+                lo, hi = 1, M * t1_max
                 while lo < hi:
                     mid = (lo + hi + 1) // 2
                     if mid ** r <= rhs:
@@ -414,6 +414,19 @@ def verify_exact_chains():
                 lo = mid + 1
         return lo
 
+    def nth_root_floor_rat(val, s, Q=10**8):
+        target = val * (Q ** s)
+        b = (target.bit_length() + s - 1) // s
+        hi = 1 << b
+        lo = 1 << max(0, b - 1)
+        while lo < hi:
+            mid = (lo + hi + 1) // 2
+            if mid ** s <= target:
+                lo = mid
+            else:
+                hi = mid - 1
+        return lo
+
     def closed_form_ok(e, w):
         n = e - 1
         Q = 10**8
@@ -427,6 +440,20 @@ def verify_exact_chains():
             if binom(n, i) * num > i * binom(w + 1, i + 1) * den:
                 return False
         return True
+
+    def closed_form_lower_fail(e, w):
+        n = e - 1
+        Q = 10**8
+        num = 1
+        den = 1
+        for j in range(2, n + 1):
+            s = (j - 1) ** 2
+            num *= nth_root_floor_rat(fact(j) * w, s, Q)
+            den *= Q
+        for i in range(1, n + 1):
+            if binom(n, i) * num >= i * binom(w + 1, i + 1) * den:
+                return True
+        return False
 
     thresholds = {}
     for e in range(4, 11):
@@ -443,7 +470,7 @@ def verify_exact_chains():
             else:
                 lo = mid + 1
         W_cf = lo
-        assert closed_form_ok(e, W_cf) and not closed_form_ok(e, W_cf - 1)
+        assert closed_form_ok(e, W_cf) and closed_form_lower_fail(e, W_cf - 1)
         # Find exact sharp chain threshold W_chain such that ALL w in [W_chain, upper] pass!
         upper = W_cf
         last_fail = e - 2
@@ -594,6 +621,90 @@ def verify_thm12_w3_to_16():
     return {"checked_w_range": [3, 16], "e_lower_bound": "271/100"}
 
 
+
+def verify_e5_w4_lex_cex():
+    # L_{4,4} = (x1^2, x1x2, x1x3, x1x4, x2^2, x2x3, x2x4^2, x3^3, x3^2x4, x3x4^2, x4^3)
+    # Standard monomials: deg <= 1 plus {x2x4, x3^2, x3x4, x4^2} -> HS = (1, 5, 9, 9, ...)
+    gens = [
+        (2, 0, 0, 0), (1, 1, 0, 0), (1, 0, 1, 0), (1, 0, 0, 1),
+        (0, 2, 0, 0), (0, 1, 1, 0), (0, 1, 0, 2),
+        (0, 0, 3, 0), (0, 0, 2, 1), (0, 0, 1, 2), (0, 0, 0, 3),
+    ]
+    return verify_lex_counterexample(4, 4, gens, [0, 11, 23, 18, 5])
+
+
+def verify_e5_w5_degrevlex_order_ideals():
+    # For each of the 4 prefix supersets P in k[a,b,c], check ALL order ideals O containing {1,a,b,c}
+    # have |O| <= 6 and mu(J_0) <= 6!
+    supersets = {
+        "1235": {(0,0,0), (1,0,0), (0,1,0), (0,0,1), (1,0,1)},
+        "1245": {(0,0,0), (1,0,0), (0,1,0), (0,0,1), (1,1,0), (0,0,2)},
+        "1345": {(0,0,0), (1,0,0), (0,1,0), (0,0,1), (2,0,0), (0,1,1)},
+        "2345": {(0,0,0), (1,0,0), (0,1,0), (0,0,1), (1,0,1)},
+    }
+    base = {(0,0,0), (1,0,0), (0,1,0), (0,0,1)}
+    max_mu = 0
+    total_O = 0
+    for tag, P in supersets.items():
+        extras = sorted(P - base)
+        for mask in range(1 << len(extras)):
+            O = set(base)
+            for idx, m in enumerate(extras):
+                if (mask >> idx) & 1:
+                    O.add(m)
+            # Check downward-closed
+            ok = True
+            for m in O:
+                for k in range(3):
+                    if m[k] > 0:
+                        sub = list(m); sub[k] -= 1
+                        if tuple(sub) not in O:
+                            ok = False
+            assert ok
+            assert len(O) <= 6
+            # Minimal generators of J_0 = monomials outside O
+            cand = []
+            for d in range(1, 5):
+                for a in range(d + 1):
+                    for b in range(d - a + 1):
+                        mon = (a, b, d - a - b)
+                        if mon not in O and not any(all(mon[k] >= g[k] for k in range(3)) for g in cand):
+                            cand.append(mon)
+            assert len(cand) <= 6, (tag, O, cand)
+            max_mu = max(max_mu, len(cand))
+            total_O += 1
+    assert total_O == 12 and max_mu == 6
+    return {"total_order_ideals": total_O, "max_mu": max_mu}
+
+
+def verify_exp_taylor_bounds():
+    # Exact rational Taylor bounds (zero float!):
+    # 1) e < 272/100 (using sum_{k=0}^10 1/k! + 1/(10*10!) < 272/100)
+    def exp_upper_rat(x, N=25):
+        s = Fraction(0)
+        term = Fraction(1)
+        for k in range(N + 1):
+            s += term
+            term = term * x / (k + 1)
+        # For 0 <= x <= 3 and N >= 12, remainder <= term * 2
+        assert x <= 3 and (N + 1) > 2 * x
+        return s + term * 2
+    def exp_lower_rat(x, N=25):
+        s = Fraction(0)
+        term = Fraction(1)
+        for k in range(N + 1):
+            s += term
+            term = term * x / (k + 1)
+        return s
+    e_lo = exp_lower_rat(Fraction(1), 15)
+    e_hi = exp_upper_rat(Fraction(1), 15)
+    assert Fraction(271, 100) < e_lo and e_hi < Fraction(272, 100)
+    assert e_hi * e_hi < Fraction(740, 100)
+    assert exp_upper_rat(Fraction(209, 100), 25) < Fraction(81, 10) < 3 * e_lo
+    assert Fraction(16, 1) < exp_lower_rat(Fraction(28, 10), 25)
+    return {"e_bounds": ["271/100", "272/100"], "verified": True}
+
+
 def main():
     e5w5 = verify_e5_w5()
     cex_e4 = verify_lex_counterexample(
@@ -601,6 +712,7 @@ def main():
         [(2, 0, 0), (1, 1, 0), (1, 0, 1), (0, 3, 0), (0, 2, 1), (0, 1, 2), (0, 0, 3)],
         [0, 7, 10, 4],
     )
+    cex_e5_w4 = verify_e5_w4_lex_cex()
     cex_e5 = verify_lex_counterexample(
         4, 5,
         [
@@ -611,15 +723,20 @@ def main():
         ],
         [0, 16, 37, 31, 9],
     )
+    degrevlex_oi = verify_e5_w5_degrevlex_order_ideals()
+    exp_taylor = verify_exp_taylor_bounds()
     thresholds = verify_exact_chains()
     e5_small = verify_e5_w6_to_10_exact()
     thm12_small = verify_thm12_w3_to_16()
     arith = verify_arith_equality()
     summary = {
         "e5_w5": e5w5,
+        "e5_w5_degrevlex_order_ideals": degrevlex_oi,
         "e5_w6_to_10": e5_small,
         "thm12_w3_to_16": thm12_small,
+        "exp_taylor": exp_taylor,
         "cex_e4_w3": cex_e4,
+        "cex_e5_w4": cex_e5_w4,
         "cex_e5_w5": cex_e5,
         "thresholds": thresholds,
         "arith_equality": arith,

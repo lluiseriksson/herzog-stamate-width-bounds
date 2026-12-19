@@ -28,6 +28,7 @@
 \DeclareMathOperator{\Tor}{Tor}
 \DeclareMathOperator{\lcm}{lcm}
 \DeclareMathOperator{\pdim}{pdim}
+\DeclareMathOperator{\Cone}{Cone}
 
 \newcommand{\kk}{\Bbbk}
 \newcommand{\mm}{\mathfrak{m}}
@@ -36,7 +37,7 @@
 \newcommand{\ZZ}{\mathbb{Z}}
 \newcommand{\QQ}{\mathbb{Q}}
 
-\title[Width Bounds for Betti Numbers of Numerical Semigroup Rings]{Sharp Width Bounds for Betti Numbers of\\ Numerical Semigroup Rings}
+\title[Width Bounds for Betti Numbers of Numerical Semigroup Rings]{Width Bounds for Betti Numbers of\\ Numerical Semigroup Rings}
 
 \author{Lluis Eriksson}
 \email{contact@airr.science}
@@ -47,52 +48,50 @@
 \begin{document}
 
 \begin{abstract}
-Let $\Gamma = \langle m, a_1, \ldots, a_{e-1}\rangle \subseteq \NN$ be a numerical semigroup of multiplicity $m = m(\Gamma)$, embedding dimension $e = e(\Gamma)$, and width $w = w(\Gamma) = a_{e-1} - m$, and let $R_\Gamma = \kk[[\Gamma]]$ be its completed semigroup ring over an arbitrary field $\kk$. Herzog and Stamate (2014) conjectured that the Betti numbers of $R_\Gamma$ are bounded above by $i\binom{w+1}{i+1}$ for all $i \ge 1$, and Caviglia, Moscariello, and Sammartano (2024) established both the general bound $b_i(R_\Gamma) \le \binom{w}{i}(3\ee)^{\sqrt{2w}}$ and the conjectural bound for $e = 4$ whenever $w \ge 40$.
+Let $\Gamma = \langle m, a_1, \ldots, a_{e-1}\rangle \subseteq \NN$ be a numerical semigroup of multiplicity $m = m(\Gamma)$, embedding dimension $e = e(\Gamma) \ge 2$, and width $w = w(\Gamma) = a_{e-1} - m$ (with $w(\NN) = 0$), and let $R_\Gamma = \kk[[\Gamma]]$ be its completed semigroup ring over an arbitrary field $\kk$. Extending the $i = 1$ conjecture of Herzog and Stamate (2014, Conjecture~2.1), Caviglia, Moscariello, and Sammartano (2024, Conjecture~1.3) conjectured that $b_i(R_\Gamma) \le i\binom{w+1}{i+1}$ for all $i \ge 1$, proved the first explicit width-only bound $b_i(R_\Gamma) \le \binom{w}{i}(3\ee)^{\sqrt{2w}}$ (Theorem~1.4), and established the conjectural bound for $e = 4$ whenever $w \ge 40$ (Theorem~1.5 and Theorem~5.1).
 
-We prove a unified structural bound for Artinian lexsegment ideals $L \subseteq \mm_S^2$ in $S = \kk[x_1,\ldots,x_n]$ ($n \ge 2$) satisfying $\HS(S/L, d) \le 1 + dw$ for all $d \ge 0$ (Theorem~\ref{thm:master}): inductive simplicial constraints force a convergent $\zeta(2)$ exponent bound $M_{n-1} \le \prod_{j=2}^n (j!\,w)^{1/(j-1)^2}$ and a sharp quadratic ellipse refinement $(2M_{n-1} - 2w + M_{n-2})^2 \le M_{n-2}((2w-3)^2 + M_{n-2} - 1)$ for $n \ge 3$. From this single framework we obtain four consequences valid over every field $\kk$ of arbitrary characteristic:
+We prove a unified structural bound for Artinian lexsegment ideals $L \subseteq \mm_S^2$ in $S = \kk[x_1,\ldots,x_n]$ ($n \ge 2$) satisfying $\HS(S/L, d) \le 1 + dw$ for all $d \ge 0$ (Theorem~\ref{thm:master}): inductive simplicial constraints yield a product bound $M_{n-1} \le C_n w^{H_{n-1}^{(2)}}$ whose exponent of $w$ satisfies $H_{n-1}^{(2)} < \frac{7}{4} < 2$ uniformly in $n$, together with a sharp quadratic refinement $(2M_{n-1} - 2w + M_{n-2})^2 \le M_{n-2}((2w-3)^2 + M_{n-2} - 1)$ for $n \ge 3$. From this framework we obtain four consequences valid over every field $\kk$ of arbitrary characteristic:
 \begin{enumerate}
 \item For every numerical semigroup $\Gamma$ with $w \ge 3$ and every $i \ge 1$,
-\[b_i(R_\Gamma) \le \binom{w}{i} \prod_{j=2}^{w} (j!\,w)^{\frac{1}{(j-1)^2}} < \binom{w}{i}(3\ee)^{\sqrt{2w}},\]
-strictly improving Caviglia, Moscariello, and Sammartano's general bound for every $w \ge 3$ (Theorem~\ref{thm:uniform}).
-\item For every fixed embedding dimension $e \ge 4$, there exists an explicit threshold $W_e$ such that $b_i(R_\Gamma) \le i\binom{w+1}{i+1}$ for all $i \ge 1$ and all $w \ge W_e$, with explicit verified chain and closed-form thresholds recorded for $e = 4, \ldots, 10$ (Theorem~\ref{thm:fixede}).
-\item For every $4$-generated numerical semigroup $\Gamma$ (so $w \ge 3$), $b_i(R_\Gamma) \le i\binom{w+1}{i+1}$ for all $i \ge 1$, with equality for any (equivalently, all) $i \in \{1,2,3\}$ if and only if $w = 3$ and $m(\Gamma) \equiv 1 \pmod{3}$ (Theorem~\ref{thm:e4}). This closes the open range $4 \le w \le 39$ of Caviglia, Moscariello, and Sammartano Theorem~4.1, and is sharp at the lexsegment level because an Artinian lexsegment ideal in $3$ variables with $w = 3$ attains Betti numbers $(7, 10, 4) > (6, 8, 3)$.
-\item For every $5$-generated numerical semigroup $\Gamma$ (so $w \ge 4$), $b_i(R_\Gamma) \le i\binom{w+1}{i+1}$ for all $i \ge 1$, with equality for any (equivalently, all) $i \in \{1,2,3,4\}$ if and only if $w = 4$ and $m(\Gamma) \equiv 1 \pmod{4}$ (Theorem~\ref{thm:e5}). Here an Artinian lexsegment ideal in $4$ variables with $w = 5$ attains Betti numbers $(16, 37, 31, 9)$ (with $b_0 = 16 > 15$), and the remaining $20$ arithmetic classes for $(e,w) = (5,5)$ are settled unconditionally via LCM-lattice invariance and exact torsion-free $\ZZ$-Smith normal form certificates.
+\[b_i(R_\Gamma) \le \binom{w}{i} P(w), \qquad P(w) := \prod_{j=2}^{w} (j!\,w)^{\frac{1}{(j-1)^2}} < (3\ee)^{\sqrt{2w}}.\]
+In particular, $\binom{w}{i}P(w) < \binom{w}{i}(3\ee)^{\sqrt{2w}}$ for all $1 \le i \le w$ (both sides vanish for $i > w$), and $P(w) = \exp\!\bigl(\frac{1}{2}(\ln w)^2 + O(\ln w)\bigr)$ (Theorem~\ref{thm:uniform}).
+\item For every fixed embedding dimension $e \ge 4$, there is an explicit threshold $W_{\mathrm{cf}}(e)$ such that $b_i(R_\Gamma) < i\binom{w+1}{i+1}$ for all $1 \le i \le e - 1$ and all $w \ge W_{\mathrm{cf}}(e)$, with two-sided rationally certified thresholds $W_{\mathrm{cf}}(e)$ and inductive-chain thresholds $W_{\mathrm{chain}}(e)$ recorded for $e = 4, \ldots, 10$ (Theorem~\ref{thm:fixede}).
+\item For every $4$-generated numerical semigroup $\Gamma$ (so $w \ge 3$), $b_i(R_\Gamma) \le i\binom{w+1}{i+1}$ for all $i \ge 1$, with equality for some (equivalently, all) $i \in \{1,2,3\}$ if and only if $w = 3$ and $m(\Gamma) \equiv 1 \pmod{3}$ (Theorem~\ref{thm:e4}). This closes the open range $4 \le w \le 39$ of Caviglia, Moscariello, and Sammartano Remark~5.2.
+\item For every $5$-generated numerical semigroup $\Gamma$ (so $w \ge 4$), $b_i(R_\Gamma) \le i\binom{w+1}{i+1}$ for all $i \ge 1$, with equality for some (equivalently, all) $i \in \{1,2,3,4\}$ if and only if $w = 4$ and $m(\Gamma) \equiv 1 \pmod{4}$ (Theorem~\ref{thm:e5}). The width-five case is proved directly in closed form via graded reverse lexicographic initial ideals and a Koszul mapping-cone decomposition, yielding $(b_1, b_2, b_3, b_4)(R_\Gamma) \le (12, 36, 24, 6) < (15, 40, 45, 24)$ for all $m \ge 6$.
 \end{enumerate}
-The core algebraic and asymptotic proofs are purely analytical. Finite base cases, exhaustive small-width sweeps, exact $\ZZ$-Smith normal form certificates, and counterexamples are verified by an exact integer and rational script (\texttt{scripts/verify\_zero\_float.py}, AST zero-float). A separate $50$-digit \texttt{mpmath} script (\texttt{scripts/hp\_check.py}) provides a high-precision numerical cross-check only and is not used as a proof step. Twenty-five core combinatorial, algebraic, and finite-range statements are additionally formalized in Pure-\texttt{Init} Lean~4.36.0 (axioms contained in $\{\mathrm{propext},\allowbreak\mathrm{Classical.choice},\allowbreak\mathrm{Quot.sound}\}$, re-checked with \texttt{leanchecker} in fresh mode; see Appendix~\ref{app:verify}).
+All proofs in Sections~2 to~6 are self-contained (combining algebraic arguments, analytical estimates, and explicit in-text finite tables, including the three sharp lexsegment counterexamples at $(n,w) = (3,3), (4,4), (4,5)$). Reproducible companion artifacts (an integer/rational script, a $50$-digit \texttt{mpmath} display cross-check, and a Pure-\texttt{Init} Lean~4.36.0 library covering $25$ combinatorial and finite-arithmetic lemmas) are summarized in Appendix~\ref{app:verify} and are not required to follow any proof in the main text.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction and Main Results}
 
-Let $\Gamma = \langle m, a_1, \ldots, a_{e-1}\rangle \subseteq \NN$ be a numerical semigroup minimally generated by $m < a_1 < \cdots < a_{e-1}$ with $\gcd(m, a_1, \ldots, a_{e-1}) = 1$. Its \emph{multiplicity} is $m = m(\Gamma)$, its \emph{embedding dimension} is $e = e(\Gamma)$, and its \emph{width} is $w = w(\Gamma) = a_{e-1} - m$. Note that $m \ge e$ and $w \ge e - 1$ always hold because the $e - 1$ distinct integers $a_1, \ldots, a_{e-1}$ satisfy $a_1 \ge m + 1$ and $a_{e-1} \le m + w$, and they represent distinct nonzero residue classes modulo $m$.
+Let $\Gamma = \langle m, a_1, \ldots, a_{e-1}\rangle \subseteq \NN$ be a numerical semigroup minimally generated by $m < a_1 < \cdots < a_{e-1}$ with $\gcd(m, a_1, \ldots, a_{e-1}) = 1$. Its \emph{multiplicity} is $m = m(\Gamma)$, its \emph{embedding dimension} is $e = e(\Gamma)$, and its \emph{width} is $w = w(\Gamma) = a_{e-1} - m$ for $e \ge 2$ (with $w(\NN) = 0$ for $e = 1$). Whenever $e \ge 2$, we have $m \ge e$ and $w \ge e - 1$, because the $e - 1$ distinct integers $a_1, \ldots, a_{e-1}$ lie in $[m+1, m+w]$ and represent distinct nonzero residue classes modulo $m$.
 
-Fix an arbitrary field $\kk$ and let $R_\Gamma = \kk[[t^g : g \in \Gamma]] \cong P/I_\Gamma$, where $P = \kk[[y_0, y_1, \ldots, y_{e-1}]]$ and $I_\Gamma$ is the toric kernel of $y_0 \mapsto t^m$, $y_j \mapsto t^{a_j}$. The \emph{Betti numbers} of $R_\Gamma$ are $b_i(R_\Gamma) = \dim_\kk \Tor_i^P(R_\Gamma, \kk)$ for $i \ge 0$; in particular $b_0(R_\Gamma) = 1$, $b_1(R_\Gamma) = \mu(I_\Gamma)$, and $b_{e-1}(R_\Gamma)$ is the Cohen and Macaulay type of $R_\Gamma$. By a classical theorem of Herzog~\cite{Herzog1970}, if $e \le 3$ then $b_1(R_\Gamma) \le 3$ and $b_2(R_\Gamma) \le 2$ (with $b_i(R_\Gamma) = 0$ for $i \ge 3$). In contrast, Bresinsky~\cite{Bresinsky1975} proved that for $e = 4$ the Betti numbers $b_i(R_\Gamma)$ can be arbitrarily large as $m$ grows.
+Fix an arbitrary field $\kk$ and let $R_\Gamma = \kk[[t^g : g \in \Gamma]] \cong P/I_\Gamma$, where $P = \kk[[y_0, y_1, \ldots, y_{e-1}]]$ and $I_\Gamma$ is the toric kernel of $y_0 \mapsto t^m$, $y_j \mapsto t^{a_j}$. The \emph{Betti numbers} of $R_\Gamma$ are $b_i(R_\Gamma) = \dim_\kk \Tor_i^P(R_\Gamma, \kk)$ for $i \ge 0$; thus $b_0(R_\Gamma) = 1$, $b_1(R_\Gamma) = \mu(I_\Gamma)$, and $b_{e-1}(R_\Gamma)$ is the Cohen and Macaulay type of $R_\Gamma$. By a classical theorem of Herzog~\cite{Herzog1970}, if $e \le 3$ then $b_1(R_\Gamma) \le 3$ and $b_2(R_\Gamma) \le 2$ (with $b_i(R_\Gamma) = 0$ for $i \ge 3$). In contrast, Bresinsky~\cite{Bresinsky1975} proved that for $e = 4$ the number of minimal defining relations $b_1(R_\Gamma)$ can be arbitrarily large as $m$ grows (and later constructions, such as Backelin's, show unbounded Cohen and Macaulay type; see~\cite[Section~2]{MS2026}).
 
-Herzog and Stamate~\cite{HerzogStamate2014} shifted attention from the multiplicity to the width $w(\Gamma)$ and asked whether $b_i(R_\Gamma)$ is bounded solely by a function of $w(\Gamma)$, conjecturing the sharp bound
+Herzog and Stamate~\cite{HerzogStamate2014} investigated invariants governed by the width $w(\Gamma)$: they conjectured that the number of minimal defining equations of the tangent cone (and in particular $b_1(R_\Gamma)$) is bounded by $\binom{w+1}{2}$ (Conjecture~2.1), established the Betti numbers and equality cases for arithmetic sequences (Propositions~2.7 and~2.8), and verified computational examples for $w \le 5$. Extending this program, Caviglia, Moscariello, and Sammartano~\cite{CMS2024} formulated the all-Betti conjecture (Conjecture~1.3):
 \begin{equation}\label{eq:hs-conj}
-b_i(R_\Gamma) \le i\binom{w(\Gamma) + 1}{i + 1} \qquad \text{for all } i \ge 1.
+b_i(R_\Gamma) \le i\binom{w(\Gamma) + 1}{i + 1} \qquad \text{for all } i \ge 1,
 \end{equation}
-The right-hand side is the $i$-th Betti number of $\kk[y_1,\ldots,y_w]/\mm^2$ (and of $R_\Gamma$ whenever $\Gamma = \langle m, m+1, \ldots, m+w\rangle$ with $m \equiv 1 \pmod{w}$). Caviglia, Moscariello, and Sammartano~\cite{CMS2024} proved the first width-only bound $b_i(R_\Gamma) \le \binom{w}{i}(3\ee)^{\sqrt{2w}}$ (where $\ee = \exp(1)$), and established~\eqref{eq:hs-conj} for $e = 4$ whenever $w(\Gamma) \ge 40$, leaving open the finite gap $4 \le w \le 39$, the case $e = 5$, every fixed $e \ge 6$, and the gap between $(3\ee)^{\sqrt{2w}}$ and polynomial growth in $w$. A recent survey~\cite{MS2026} confirms that all of these questions remain open.
+where the right-hand side equals $b_i(\kk[y_1,\ldots,y_w]/\mm^2)$ and is attained by $\Gamma = \langle m, m+1, \ldots, m+w\rangle$ whenever $m \equiv 1 \pmod{w}$. Although qualitative finiteness of Betti numbers for fixed width follows from earlier periodicity phenomena, Caviglia, Moscariello, and Sammartano~\cite[Theorem~1.4]{CMS2024} proved the first explicit width-only bound $b_i(R_\Gamma) \le \binom{w}{i}(3\ee)^{\sqrt{2w}}$ (with $\ee = \exp(1)$), and established~\eqref{eq:hs-conj} for $e = 4$ whenever $w(\Gamma) \ge 40$ (\cite[Theorem~1.5 and Theorem~5.1]{CMS2024}), leaving open the finite range $4 \le w \le 39$ (\cite[Remark~5.2]{CMS2024}), the cases $e = 5$ and fixed $e \ge 6$, and the asymptotic gap between $(3\ee)^{\sqrt{2w}}$ and polynomial growth in $w$. As of the September 28, 2026 revision of the survey~\cite[Problem~13]{MS2026}, all of these problems remain open.
 
-This paper resolves the $e = 4$ gap completely, resolves $e = 5$ completely, establishes~\eqref{eq:hs-conj} for all sufficiently large widths in every fixed embedding dimension $e \ge 4$, and improves the uniform bound for all $w \ge 3$ from $\exp(\Theta(\sqrt{w}))$ to $\exp(\frac{1}{2}(\ln w)^2 + O(\ln w))$.
-
-Let $S = \kk[x_1, \ldots, x_n]$ be a standard graded polynomial ring with lex order $x_1 > x_2 > \cdots > x_n$, and let $\HS(S/L, d) = \sum_{s=0}^d \dim_\kk [S/L]_s$ denote the Hilbert and Samuel function of $S/L$. For an Artinian lexsegment ideal $L \subseteq \mm_S^2$ and $k \in \{0, 1, \ldots, n-1\}$, define the order ideal of prefix monomials outside $L$ by
+Throughout the paper, binomial coefficients follow the standard convention $\binom{a}{b} = 0$ whenever $b < 0$ or $b > a$ (for integers $a \ge 0$). Let $S = \kk[x_1, \ldots, x_n]$ be a standard graded polynomial ring with lex order $x_1 > x_2 > \cdots > x_n$, and let $\HS(S/L, d) = \sum_{s=0}^d \dim_\kk [S/L]_s$ denote the Hilbert and Samuel function of $S/L$. For an Artinian lexsegment ideal $L \subseteq \mm_S^2$ and $k \in \{0, 1, \ldots, n-1\}$, define the order ideal of prefix monomials outside $L$ by
 \[\mathcal{O}_k = \{u \in \kk[x_1, \ldots, x_k] : u \text{ is a monomial and } u \notin L\}, \qquad M_k = |\mathcal{O}_k|,\]
 with $\mathcal{O}_0 = \{1\}$ and $M_0 = 1$. For each $k \in \{1, \ldots, n-1\}$ and each $u \in \mathcal{O}_{k-1}$, since $L$ is Artinian there is a unique positive integer
-\[t_u = \min\{t \ge 1 : u x_k^t \in L\}.\]
-We write $t_1$ for $t_u$ at $u = 1$. Note that $M_k = \sum_{u \in \mathcal{O}_{k-1}} t_u \ge M_{k-1} \ge 1$, and $t_1 \ge 2$ for $k = 1$ because $L \subseteq \mm_S^2$.
+\[t_u^{(k)} = \min\{t \ge 1 : u x_k^t \in L\}.\]
+We write $t_1^{(k)}$ for $t_u^{(k)}$ at $u = 1$. Observe that $M_k = \sum_{u \in \mathcal{O}_{k-1}} t_u^{(k)} \ge M_{k-1} \ge 1$, and $t_1^{(k)} \ge 2$ for every $k \in \{1, \ldots, n-1\}$ because $L \subseteq \mm_S^2$.
 
-\begin{theorem}[Master Simplicial and Holder Lemma, $\zeta(2)$ Bound, and Master Ellipse]\label{thm:master}
-Let $n \ge 2$, $w \ge 2$, and let $L \subseteq \mm_S^2$ be an Artinian lexsegment ideal in $S = \kk[x_1, \ldots, x_n]$ satisfying $\HS(S/L, d) \le 1 + dw$ for all $d \ge 0$. Set $r = n - k + 1$ for $1 \le k \le n - 1$. Then:
+\begin{theorem}[Master Simplicial and H\"older Lemma, Exponent Bound, and Quadratic Refinement]\label{thm:master}
+Let $n \ge 2$ and $w \ge 2$ be integers, and let $L \subseteq \mm_S^2$ be an Artinian lexsegment ideal in $S = \kk[x_1, \ldots, x_n]$ satisfying $\HS(S/L, d) \le 1 + dw$ for all $d \ge 0$. Set $r = n - k + 1$ for $1 \le k \le n - 1$. Then:
 \begin{enumerate}
-\item[(a)] \emph{(Simplicial constraint.)} For every $1 \le k \le n - 1$ and every $u \in \mathcal{O}_{k-1}$, we have $\deg(u) + t_u \le t_1$ (hence $1 \le t_u \le t_1$) and
+\item[(a)] \emph{(Simplicial constraint.)} For every $1 \le k \le n - 1$ and every $u \in \mathcal{O}_{k-1}$, we have $\deg(u) + t_u^{(k)} \le t_1^{(k)}$ (hence $1 \le t_u^{(k)} \le t_1^{(k)}$) and
 \begin{equation}\label{eq:simplicial}
-\sum_{u \in \mathcal{O}_{k-1}} \binom{t_u + r - 1}{r} \le 1 + (t_1 - 1)w.
+\sum_{u \in \mathcal{O}_{k-1}} \binom{t_u^{(k)} + r - 1}{r} \le 1 + \bigl(t_1^{(k)} - 1\bigr)w.
 \end{equation}
-\item[(b)] \emph{(Holder cascade and $\zeta(2)$ bound.)} For every $1 \le k \le n - 1$, $t_1^{r-1} \le r!\,w$, and the sequence $M_k$ satisfies
+\item[(b)] \emph{(H\"older cascade and uniform $w$-exponent.)} For every $1 \le k \le n - 1$, we have $(t_1^{(k)})^{r-1} \le r!\,w$, and the sequence $M_k$ satisfies
 \begin{equation}\label{eq:holder-step}
-M_k^r \le M_{k-1}^{r-1}\, r!\, \bigl(1 + (t_1 - 1)w\bigr),
+M_k^r \le M_{k-1}^{r-1}\, r!\, \bigl(1 + (t_1^{(k)} - 1)w\bigr),
 \end{equation}
 which yields the closed-form bound
 \begin{equation}\label{eq:zeta2-prod}
@@ -102,11 +101,16 @@ In particular, at $k = n - 1$ ($r = 2$),
 \begin{equation}\label{eq:mn-1}
 M_{n-1} \le \prod_{j=2}^{n} (j!\,w)^{\frac{1}{(j-1)^2}} = C_n w^{H_{n-1}^{(2)}},
 \end{equation}
-where $C_n = \prod_{j=2}^n (j!)^{1/(j-1)^2}$ and $H_{n-1}^{(2)} = \sum_{m=1}^{n-1} m^{-2} < \frac{7}{4} < 2$ uniformly for all $n \ge 2$.
-\item[(c)] \emph{(Master Ellipse refinement.)} If $n \ge 3$ and $k = n - 1$ ($r = 2$), setting $M = M_{n-2} \ge 2$, we have
+where $C_n = \prod_{j=2}^n (j!)^{1/(j-1)^2}$ grows with $n$ and the exponent $H_{n-1}^{(2)} = \sum_{m=1}^{n-1} m^{-2}$ converges to $\zeta(2) = \pi^2/6$, satisfying $H_{n-1}^{(2)} < \frac{7}{4} < 2$ uniformly for all $n \ge 2$.
+\item[(c)] \emph{(Quadratic refinement.)} If $n \ge 3$ and $k = n - 1$ ($r = 2$), setting $M = M_{n-2} \ge 2$, we have
 \begin{equation}\label{eq:ellipse}
-(2 M_{n-1} - 2w + M)^2 \le M\bigl((2w - 3)^2 + M - 1\bigr).
+(2 M_{n-1} - 2w + M)^2 \le M\bigl((2w - 3)^2 + M - 1\bigr),
 \end{equation}
+and consequently $M_{n-1} \le E(M, w)$, where
+\begin{equation}\label{eq:E-def}
+E(M, w) := \left\lfloor \frac{2w - M + \sqrt{M\bigl((2w - 3)^2 + M - 1\bigr)}}{2} \right\rfloor
+\end{equation}
+is nondecreasing in $M \ge 1$ for every $w \ge 2$ (and strictly increasing prior to taking the floor for every $w \ge 3$).
 \item[(d)] \emph{(Eliahou and Kervaire collapse.)} The total Betti numbers of $L$ over $S$ satisfy
 \begin{equation}\label{eq:ek-collapse}
 b_j^S(L) = \mathbf{1}_{j=0} + \sum_{k=1}^{n-1} \binom{k}{j} M_k \le \binom{n}{j+1} M_{n-1} \qquad (0 \le j \le n - 1).
@@ -115,11 +119,13 @@ b_j^S(L) = \mathbf{1}_{j=0} + \sum_{k=1}^{n-1} \binom{k}{j} M_k \le \binom{n}{j+
 \end{theorem}
 
 \begin{theorem}[Uniform Quasi-Polynomial Bound]\label{thm:uniform}
-Let $\Gamma$ be any numerical semigroup with width $w = w(\Gamma) \ge 3$, and let $\kk$ be any field. Then for every $i \ge 1$,
+Let $\Gamma$ be any numerical semigroup with width $w = w(\Gamma) \ge 3$, and let $\kk$ be any field. Put
+\[P(w) := \prod_{j=2}^{w} (j!\,w)^{\frac{1}{(j-1)^2}}.\]
+Then for every $i \ge 1$,
 \begin{equation}\label{eq:uniform}
-b_i(R_\Gamma) \le \binom{w}{i} \prod_{j=2}^{w} (j!\,w)^{\frac{1}{(j-1)^2}} < \binom{w}{i}(3\ee)^{\sqrt{2w}},
+b_i(R_\Gamma) \le \binom{w}{i} P(w), \qquad \text{and} \qquad P(w) < (3\ee)^{\sqrt{2w}} \quad \text{for all } w \ge 3.
 \end{equation}
-where $\binom{w}{i} = 0$ for $i > w$. Moreover, the left product equals $\binom{w}{i}\exp\!\bigl(\frac{1}{2}(\ln w)^2 + O(\ln w)\bigr)$, and the strict inequality in~\eqref{eq:uniform} holds for every $w \ge 3$ (with minimum logarithmic margin at least $2.5517$ across $3 \le w \le 200$).
+In particular, $\binom{w}{i} P(w) < \binom{w}{i}(3\ee)^{\sqrt{2w}}$ holds for all $1 \le i \le w$ (while both sides equal $0$ for $i > w$), and $\ln P(w) = \frac{1}{2}(\ln w)^2 + O(\ln w)$ as $w \to \infty$.
 \end{theorem}
 
 \begin{theorem}[Every Fixed Embedding Dimension $e \ge 4$]\label{thm:fixede}
@@ -127,7 +133,7 @@ Fix an integer $e \ge 4$ and put $n = e - 1$. There exists an explicit threshold
 \[b_i(R_\Gamma) < i\binom{w(\Gamma) + 1}{i + 1} \qquad \text{for all } 1 \le i \le e - 1.\]
 Explicitly, $W_{\mathrm{cf}}(e)$ is the smallest integer $w \ge e$ such that
 \[\binom{n}{i}\prod_{j=2}^{n}(j!\,w)^{\frac{1}{(j-1)^2}} < i\binom{w+1}{i+1} \qquad \text{for all } 1 \le i \le n.\]
-For $e = 4, \ldots, 10$, both the closed-form threshold $W_{\mathrm{cf}}(e)$ and the sharpened inductive-chain threshold $W_{\mathrm{chain}}(e)$ (verified across all integers $W_{\mathrm{chain}}(e) \le w \le W_{\mathrm{cf}}(e)$) are given in Table~\ref{tab:thresholds}.
+For $e = 4, \ldots, 10$, both $W_{\mathrm{cf}}(e)$ (certified by two-sided rational root enclosures) and the sharpened inductive-chain threshold $W_{\mathrm{chain}}(e)$ (defined explicitly in Section~\ref{sec:uniform}) are recorded in Table~\ref{tab:thresholds}.
 \end{theorem}
 
 \begin{theorem}[Complete Unconditional $e = 4$ Resolution]\label{thm:e4}
@@ -142,20 +148,23 @@ Let $\Gamma$ be any $5$-generated numerical semigroup (so $w = w(\Gamma) \ge 4$)
 with strict inequality for every $i \in \{1, 2, 3, 4\}$ whenever $w \ge 5$, or whenever $w = 4$ and $m(\Gamma) \not\equiv 1 \pmod{4}$. Equality holds for some (equivalently, all) $i \in \{1, 2, 3, 4\}$ if and only if $w = 4$ and $m(\Gamma) \equiv 1 \pmod{4}$. The same bounds hold for $b_i(\gr_{\mm}(\overline{R}_\Gamma))$, and hence for $b_i(\gr_{\mm}(R_\Gamma))$ whenever $\gr_{\mm}(R_\Gamma)$ is Cohen and Macaulay.
 \end{theorem}
 
-\begin{remark}[Sharpness of the lexsegment reduction]
-The Artinian lexsegment thresholds in Theorems~\ref{thm:e4} and~\ref{thm:e5} are sharp:
+\begin{remark}[Sharpness of the lexsegment reduction]\label{rem:sharpness}
+The Artinian lexsegment thresholds in Theorems~\ref{thm:e4} and~\ref{thm:e5} are sharp, as witnessed by three explicit Artinian lexsegment ideals $L \subseteq \mm_S^2$ satisfying $\HS(S/L, d) \le 1 + dw$ (we report the positive quotient Betti numbers $b_i^S(S/L) = b_{i-1}^S(L)$ for $i \ge 1$):
 \begin{itemize}
-\item For $n = 3, w = 3$, the ideal $L = (x^2, xy, xz, y^3, y^2z, yz^2, z^3) \subseteq \kk[x,y,z]$ is an Artinian lexsegment ideal with $\HS(S/L, d) = (1, 4, 7, 7, \ldots) \le 1 + 3d$ and $\ZZ$-torsion-free Betti numbers $(b_0^S(L), b_1^S(L), b_2^S(L)) = (7, 10, 4)$, exceeding the target $(6, 8, 3)$ in every degree.
-\item For $n = 4, w = 5$, the $16$-generated Artinian lexsegment ideal $L \subseteq \kk[x_1, x_2, x_3, x_4]$ listed in Appendix~\ref{app:cex} has $\HS(S/L, d) = (1, 5, 11, 16, 21, 26, 30, 33, 35, 36, \ldots) \le 1 + 5d$ and $\ZZ$-torsion-free Betti numbers $(16, 37, 31, 9)$, exceeding the target $(15, 40, 45, 24)$ at $b_0^S(L) = 16 > 15$.
+\item For $(n, w) = (3, 3)$, $L_{3,3} = (x_1^2, x_1 x_2, x_1 x_3, x_2^3, x_2^2 x_3, x_2 x_3^2, x_3^3) \subseteq \kk[x_1, x_2, x_3]$ has $\HS = (1, 4, 7, 7, \ldots)$, $(M_0, M_1, M_2) = (1, 2, 4)$, and $(b_1, b_2, b_3)(S/L_{3,3}) = (7, 10, 4)$, exceeding $(6, 8, 3)$ in every component.
+\item For $(n, w) = (4, 4)$, the ideal
+\[L_{4,4} = (x_1^2, x_1 x_2, x_1 x_3, x_1 x_4, x_2^2, x_2 x_3, x_2 x_4^2, x_3^3, x_3^2 x_4, x_3 x_4^2, x_4^3) \subseteq \kk[x_1, x_2, x_3, x_4]\]
+has standard monomials of degree $\le 1$ together with $\{x_2 x_4, x_3^2, x_3 x_4, x_4^2\}$, $\HS = (1, 5, 9, 9, \ldots)$, $(M_0, M_1, M_2, M_3) = (1, 2, 3, 5)$, and $(b_1, b_2, b_3, b_4)(S/L_{4,4}) = (11, 23, 18, 5)$, exceeding $(10, 20, 15, 4)$ in every component.
+\item For $(n, w) = (4, 5)$, the $16$-generated ideal $L_{4,5} \subseteq \kk[x_1, x_2, x_3, x_4]$ in Appendix~\ref{app:cex} has $\HS = (1, 5, 11, 16, 21, 26, 30, 33, 35, 36, \ldots)$, $(M_0, M_1, M_2, M_3) = (1, 2, 4, 9)$, and $(b_1, b_2, b_3, b_4)(S/L_{4,5}) = (16, 37, 31, 9)$, exceeding $(15, 40, 45, 24)$ at $b_1 = 16 > 15$.
 \end{itemize}
-Hence the remaining pairs $(e, w) = (4, 3)$ and $(e, w) = (5, 4), (5, 5)$ cannot be settled from the Hilbert and Samuel constraint alone and require the arithmetic semigroup structure proved in Section~\ref{sec:equality}.
+Hence none of the three boundary pairs $(e, w) = (4, 3)$, $(5, 4)$, or $(5, 5)$ can be settled from the Hilbert and Samuel constraint alone, and all three require the semigroup-specific arguments of Sections~\ref{sec:equality} and~\ref{sec:e4e5}.
 \end{remark}
 
 \section{Reduction from Semigroup Rings to Artinian Lexsegment Ideals}
 
-We recall the standard reduction from $R_\Gamma$ to an Artinian lexsegment ideal, valid over any field $\kk$ of arbitrary characteristic (see~\cite[Section~2]{CMS2024} for full details).
+We recall the standard reduction from $R_\Gamma$ to an Artinian lexsegment ideal, valid over any field $\kk$ of arbitrary characteristic (see~\cite[Section~3]{CMS2024} for background).
 
-Let $\Gamma = \langle m, a_1, \ldots, a_n\rangle$ with $n = e - 1$, $m < a_1 < \cdots < a_n$, and $w = a_n - m$. Write $a_j = m + s_j$ with $1 \le s_1 < s_2 < \cdots < s_n = w$. Let $\Ap(\Gamma) = \{a \in \Gamma : a - m \notin \Gamma\}$ be the Ap\'ery set of $\Gamma$ with respect to $m$, which has cardinality $m$ and contains one element in each residue class modulo $m$ (the smallest element of $\Gamma$ in that class).
+Let $\Gamma = \langle m, a_1, \ldots, a_n\rangle$ with $n = e - 1 \ge 1$, $m < a_1 < \cdots < a_n$, and $w = a_n - m$. Write $a_j = m + s_j$ with $1 \le s_1 < s_2 < \cdots < s_n = w$. Let $\Ap(\Gamma) = \{a \in \Gamma : a - m \notin \Gamma\}$ be the Ap\'ery set of $\Gamma$ with respect to $m$, which has cardinality $m$ and contains the unique smallest element of $\Gamma$ in each residue class modulo $m$.
 
 Let $\overline{R}_\Gamma = R_\Gamma/(t^m) \cong \overline{P}/\overline{I}_\Gamma$, where $\overline{P} = \kk[[y_1, \ldots, y_n]]$ and $\overline{I}_\Gamma = (I_\Gamma + (y_0))/(y_0)$. Since $t^m$ is a non-zerodivisor on the $1$-dimensional domain $R_\Gamma$, we have $b_i(R_\Gamma) = b_i^{\overline{P}}(\overline{R}_\Gamma)$ for all $i \ge 0$. Passing to the associated graded ring with respect to the maximal ideal $\mm$, let $Q = \kk[y_1, \ldots, y_n] \cong \gr_{\mm}(\overline{P})$. Then $\gr_{\mm}(\overline{R}_\Gamma) \cong Q/(\overline{I}_\Gamma)^*$, where $(\overline{I}_\Gamma)^*$ is the homogeneous ideal of initial forms of $\overline{I}_\Gamma$:
 \begin{equation}\label{eq:tangent-ideal}
@@ -172,137 +181,166 @@ With notation as above, let $L = \Lex((\overline{I}_\Gamma)^*) \subseteq Q$ be t
 \begin{enumerate}
 \item[(a)] $L$ is an Artinian lexsegment ideal with $L \subseteq \mm_Q^2$ and length $\ell(Q/L) = m$.
 \item[(b)] For every $d \ge 0$, $\HS(Q/L, d) = \HS(\gr_{\mm}(\overline{R}_\Gamma), d) \le \min(m, 1 + dw)$.
-\item[(c)] Over any field $\kk$ of arbitrary characteristic and for every $i \ge 1$,
-\[b_i(R_\Gamma) = b_i(\overline{R}_\Gamma) \le b_i(\gr_{\mm}(\overline{R}_\Gamma)) \le b_i^Q(Q/\operatorname{in}_\succ((\overline{I}_\Gamma)^*)) \le b_i^Q(Q/L) = b_{i-1}^Q(L)\]
-for every degree-compatible monomial order $\succ$ on $Q$. Moreover, if $\gr_{\mm}(R_\Gamma)$ is Cohen and Macaulay, then $b_i(\gr_{\mm}(R_\Gamma)) = b_i(\gr_{\mm}(\overline{R}_\Gamma))$ satisfies the same chain of inequalities.
+\item[(c)] Over any field $\kk$ of arbitrary characteristic, for every degree-compatible monomial order $\succ$ on $Q$, and for every $i \ge 1$,
+\[b_i(R_\Gamma) = b_i(\overline{R}_\Gamma) \le b_i(\gr_{\mm}(\overline{R}_\Gamma)) \le b_i^Q\bigl(Q/\operatorname{in}_\succ((\overline{I}_\Gamma)^*)\bigr) \le b_i^Q(Q/L) = b_{i-1}^Q(L).\]
+Moreover, if $\gr_{\mm}(R_\Gamma)$ is Cohen and Macaulay, then $b_i(\gr_{\mm}(R_\Gamma)) = b_i(\gr_{\mm}(\overline{R}_\Gamma))$ satisfies the same chain of inequalities.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-Part (a) follows because $\HF(Q/L) = \HF(Q/(\overline{I}_\Gamma)^*)$ and $(\overline{I}_\Gamma)^* \subseteq \mm_Q^2$ defines an Artinian quotient of length $m$.
+Part (a) follows from Macaulay's theorem because $\HF(Q/L) = \HF(Q/(\overline{I}_\Gamma)^*)$ and $(\overline{I}_\Gamma)^* \subseteq \mm_Q^2$ defines an Artinian quotient of length $m$.
 
-For (b), fix any degree-compatible monomial order $\succ$ and a standard-monomial $\kk$-basis $\mathcal{B}$ of $Q/\operatorname{in}_\succ((\overline{I}_\Gamma)^*)$, which corresponds bijectively to $\Ap(\Gamma)$ via $y^\alpha \mapsto \sum_{j=1}^n \alpha_j a_j$. Note that $\sum_{j=1}^n \alpha_j a_j \equiv \sum_{j=1}^n \alpha_j s_j \pmod{m}$. For every $y^\alpha \in \mathcal{B}$ of total degree $\sum \alpha_j \le d$, since $0 \le s_j \le w$, we have $0 \le \sum \alpha_j s_j \le dw$. Suppose two distinct basis elements $y^\alpha, y^\beta \in \mathcal{B}$ satisfied $\sum \alpha_j s_j = \sum \beta_j s_j$. Then $\sum \alpha_j a_j \equiv \sum \beta_j a_j \pmod{m}$; because both sums lie in $\Ap(\Gamma)$, they must be equal in $\Gamma$, contradicting the bijection between $\mathcal{B}$ and $\Ap(\Gamma)$. Therefore $y^\alpha \mapsto \sum \alpha_j s_j$ injects $\{y^\alpha \in \mathcal{B} : \deg(y^\alpha) \le d\}$ into $\{0, 1, \ldots, dw\}$, giving $\HS(Q/L, d) \le 1 + dw$. Since $|\mathcal{B}| = m$, we also have $\HS(Q/L, d) \le m$.
+For (b), fix any degree-compatible monomial order $\succ$ and a standard-monomial $\kk$-basis $\mathcal{B}$ of $Q/\operatorname{in}_\succ((\overline{I}_\Gamma)^*)$, which corresponds bijectively to $\Ap(\Gamma)$ via $y^\alpha \mapsto \sum_{j=1}^n \alpha_j a_j$. Note that $\sum_{j=1}^n \alpha_j a_j \equiv \sum_{j=1}^n \alpha_j s_j \pmod{m}$. For every $y^\alpha \in \mathcal{B}$ of total degree $\sum \alpha_j \le d$, since $0 \le s_j \le w$, we have $0 \le \sum \alpha_j s_j \le dw$. If two distinct basis elements $y^\alpha, y^\beta \in \mathcal{B}$ satisfied $\sum \alpha_j s_j = \sum \beta_j s_j$, then $\sum \alpha_j a_j \equiv \sum \beta_j a_j \pmod{m}$; because both sums lie in $\Ap(\Gamma)$, they would be equal in $\Gamma$, contradicting the bijection between $\mathcal{B}$ and $\Ap(\Gamma)$. Therefore $y^\alpha \mapsto \sum \alpha_j s_j$ injects $\{y^\alpha \in \mathcal{B} : \deg(y^\alpha) \le d\}$ into $\{0, 1, \ldots, dw\}$, giving $\HS(Q/L, d) \le 1 + dw$. Since $|\mathcal{B}| = m$, we also have $\HS(Q/L, d) \le m$.
 
-For (c), the inequality $b_i(\overline{R}_\Gamma) \le b_i(\gr_{\mm}(\overline{R}_\Gamma))$ is standard upper semicontinuity under passing to the associated graded ring; $b_i^Q(Q/(\overline{I}_\Gamma)^*) \le b_i^Q(Q/\operatorname{in}_\succ((\overline{I}_\Gamma)^*))$ is upper semicontinuity under Gr\"obner degeneration for the homogeneous ideal $(\overline{I}_\Gamma)^*$; and $b_i^Q(Q/(\overline{I}_\Gamma)^*) \le b_i^Q(Q/L)$ holds over $\operatorname{char}(\kk) = 0$ by Bigatti~\cite{Bigatti1993} and Hulett~\cite{Hulett1993}, and over every field $\kk$ of arbitrary characteristic by Pardue~\cite{Pardue1996}. When $\gr_{\mm}(R_\Gamma)$ is Cohen and Macaulay, the initial form of $t^m$ is a non-zerodivisor on $\gr_{\mm}(R_\Gamma)$, so $\gr_{\mm}(\overline{R}_\Gamma) \cong \gr_{\mm}(R_\Gamma)/(t^{m*})$ and $b_i(\gr_{\mm}(R_\Gamma)) = b_i(\gr_{\mm}(\overline{R}_\Gamma))$.
+For (c), the inequality $b_i(\overline{R}_\Gamma) \le b_i(\gr_{\mm}(\overline{R}_\Gamma))$ is upper semicontinuity under passing from a filtered local ring to its associated graded ring (e.g.,~\cite[Section~3]{CMS2024}); $b_i^Q(Q/(\overline{I}_\Gamma)^*) \le b_i^Q(Q/\operatorname{in}_\succ((\overline{I}_\Gamma)^*))$ is upper semicontinuity under Gr\"obner degeneration for the homogeneous ideal $(\overline{I}_\Gamma)^*$; and since $\operatorname{in}_\succ((\overline{I}_\Gamma)^*)$ has the same Hilbert function as $(\overline{I}_\Gamma)^*$, the bound $b_i^Q(Q/\operatorname{in}_\succ((\overline{I}_\Gamma)^*)) \le b_i^Q(Q/L)$ holds over $\operatorname{char}(\kk) = 0$ by Bigatti~\cite{Bigatti1993} and Hulett~\cite{Hulett1993}, and over every field $\kk$ of arbitrary characteristic by Pardue~\cite{Pardue1996}. Finally, $(t^{a_j})^m = (t^m)^{a_j}$ implies that the initial form $t^{m*}$ of $t^m$ is a homogeneous parameter on the $1$-dimensional ring $\gr_{\mm}(R_\Gamma)$; when $\gr_{\mm}(R_\Gamma)$ is Cohen and Macaulay, $t^{m*}$ is regular on $\gr_{\mm}(R_\Gamma)$, so $\gr_{\mm}(\overline{R}_\Gamma) \cong \gr_{\mm}(R_\Gamma)/(t^{m*})$ and $b_i(\gr_{\mm}(R_\Gamma)) = b_i(\gr_{\mm}(\overline{R}_\Gamma))$.
 \end{proof}
 
 \section{Proof of Theorem~\ref{thm:master}}
 
-Throughout this section, $S = \kk[x_1, \ldots, x_n]$ ($n \ge 2$) carries the lex order $x_1 > x_2 > \cdots > x_n$, $w \ge 2$, and $L \subseteq \mm_S^2$ is an Artinian lexsegment ideal with $\HS(S/L, d) \le 1 + dw$ for all $d \ge 0$. Recall that every lexsegment ideal is strongly stable: if $v \in L$ and $x_j \mid v$ with $i < j$, then $(v/x_j)x_i >_{\mathrm{lex}} v$ lies in $L$.
+Throughout this section, $S = \kk[x_1, \ldots, x_n]$ ($n \ge 2$) carries the lex order $x_1 > x_2 > \cdots > x_n$, $w \ge 2$ is an integer, and $L \subseteq \mm_S^2$ is an Artinian lexsegment ideal with $\HS(S/L, d) \le 1 + dw$ for all $d \ge 0$. Recall that every lexsegment ideal is strongly stable: if $v \in L$ and $x_j \mid v$ with $i < j$, then $(v/x_j)x_i >_{\mathrm{lex}} v$ lies in $L$.
 
 \begin{proof}[Proof of Theorem~\ref{thm:master}]
-\emph{Part (a).} Fix $k \in \{1, \ldots, n - 1\}$ and $r = n - k + 1$. For any $u \in \mathcal{O}_{k-1}$, we have $u \in \kk[x_1, \ldots, x_{k-1}]$ and $u x_k^{t_u - 1} \notin L$. Set $d_u = \deg(u) + t_u - 1$. If $\deg(u) > 0$, then the first nonzero exponent of $u x_k^{t_u - 1}$ occurs at some index $i \le k - 1$, whereas $x_k^{d_u}$ has exponent $0$ at all indices $i \le k - 1$; hence $u x_k^{t_u - 1} \ge_{\mathrm{lex}} x_k^{d_u}$ in degree $d_u$. Since $L$ is a lexsegment ideal and $u x_k^{t_u - 1} \notin L$, it follows that $x_k^{d_u} \notin L$. By definition of $t_1 = \min\{t \ge 1 : x_k^t \in L\}$, we obtain $d_u \le t_1 - 1$, i.e., $\deg(u) + t_u \le t_1$. In particular, $1 \le t_u \le t_1$.
+\emph{Part (a).} Fix $k \in \{1, \ldots, n - 1\}$ and $r = n - k + 1$. For any $u \in \mathcal{O}_{k-1}$, we have $u \in \kk[x_1, \ldots, x_{k-1}]$ and $u x_k^{t_u^{(k)} - 1} \notin L$. Set $d_u = \deg(u) + t_u^{(k)} - 1$. If $\deg(u) > 0$, then the first nonzero exponent of $u x_k^{t_u^{(k)} - 1}$ occurs at some index $i \le k - 1$, whereas $x_k^{d_u}$ has exponent $0$ at all indices $i \le k - 1$; hence $u x_k^{t_u^{(k)} - 1} \ge_{\mathrm{lex}} x_k^{d_u}$ in degree $d_u$. Since $L$ is a lexsegment ideal and $u x_k^{t_u^{(k)} - 1} \notin L$, it follows that $x_k^{d_u} \notin L$. By definition of $t_1^{(k)} = \min\{t \ge 1 : x_k^t \in L\}$, we obtain $d_u \le t_1^{(k)} - 1$, i.e., $\deg(u) + t_u^{(k)} \le t_1^{(k)}$. In particular, $1 \le t_u^{(k)} \le t_1^{(k)}$.
 
-Next, for each $u \in \mathcal{O}_{k-1}$ and every monomial $m' \in \kk[x_k, \ldots, x_n]$ of degree $t_u - 1$, we have $u x_k^{t_u - 1} \ge_{\mathrm{lex}} u m'$ in degree $d_u$. Because $L$ is a lexsegment ideal and $u x_k^{t_u - 1} \notin L$, we obtain $u m' \notin L$. Since $L$ is a monomial ideal, no divisor of $u m'$ lies in $L$, so $u m'' \notin L$ for every monomial $m'' \in \kk[x_k, \ldots, x_n]$ of degree at most $t_u - 1$. Every such monomial $u m''$ has total degree at most $\deg(u) + t_u - 1 = d_u \le t_1 - 1$. Moreover, the sets $\{u m'' : m'' \in \kk[x_k, \ldots, x_n],\ \deg(m'') \le t_u - 1\}$ are pairwise disjoint as $u$ ranges over $\mathcal{O}_{k-1}$ (because $u$ is uniquely recovered as the $\kk[x_1,\ldots,x_{k-1}]$-factor of $u m''$). Since there are $\binom{t_u + r - 1}{r}$ monomials of degree at most $t_u - 1$ in the $r$ variables $x_k, \ldots, x_n$, summing over $u \in \mathcal{O}_{k-1}$ yields
-\[\sum_{u \in \mathcal{O}_{k-1}} \binom{t_u + r - 1}{r} \le \HS(S/L, t_1 - 1) \le 1 + (t_1 - 1)w.\]
+Next, for each $u \in \mathcal{O}_{k-1}$ and every monomial $m' \in \kk[x_k, \ldots, x_n]$ of degree $t_u^{(k)} - 1$, we have $u x_k^{t_u^{(k)} - 1} \ge_{\mathrm{lex}} u m'$ in degree $d_u$. Because $L$ is a lexsegment ideal and $u x_k^{t_u^{(k)} - 1} \notin L$, we get $u m' \notin L$. Since $L$ is a monomial ideal, no divisor of $u m'$ lies in $L$, so $u m'' \notin L$ for every monomial $m'' \in \kk[x_k, \ldots, x_n]$ of degree at most $t_u^{(k)} - 1$. Every such monomial $u m''$ has total degree at most $d_u \le t_1^{(k)} - 1$. Moreover, the sets $\{u m'' : m'' \in \kk[x_k, \ldots, x_n],\ \deg(m'') \le t_u^{(k)} - 1\}$ are pairwise disjoint as $u$ ranges over $\mathcal{O}_{k-1}$ (because $u$ is uniquely recovered as the $\kk[x_1,\ldots,x_{k-1}]$-factor of $u m''$). Since there are $\binom{t_u^{(k)} + r - 1}{r}$ monomials of degree at most $t_u^{(k)} - 1$ in the $r$ variables $x_k, \ldots, x_n$, summing over $u \in \mathcal{O}_{k-1}$ yields
+\[\sum_{u \in \mathcal{O}_{k-1}} \binom{t_u^{(k)} + r - 1}{r} \le \HS\bigl(S/L, t_1^{(k)} - 1\bigr) \le 1 + \bigl(t_1^{(k)} - 1\bigr)w.\]
 
-\emph{Part (b).} Keeping the $u = 1$ term in~\eqref{eq:simplicial} and using $t_1^r \le t_1(t_1+1)\cdots(t_1+r-1) = r!\binom{t_1+r-1}{r}$ together with $1 + (t_1 - 1)w \le t_1 w$ (as $w \ge 1$), we obtain $t_1^r \le r!\,t_1 w$, and dividing by $t_1 \ge 1$ gives $t_1^{r-1} \le r!\,w$.
+\emph{Part (b).} Keeping the $u = 1$ term in~\eqref{eq:simplicial} and writing $t = t_1^{(k)} \ge 1$, we use $t^r \le t(t+1)\cdots(t+r-1) = r!\binom{t+r-1}{r}$ together with $1 + (t - 1)w \le tw$ (as $w \ge 1$) to obtain $t^r \le r!\,tw$, and dividing by $t \ge 1$ gives $(t_1^{(k)})^{r-1} \le r!\,w$.
 
-For~\eqref{eq:holder-step}, apply H\"older's inequality with conjugate exponents $p = r$ and $q = r/(r-1)$ to $M_k = \sum_{u \in \mathcal{O}_{k-1}} t_u$:
-\[M_k^r \le M_{k-1}^{r-1} \sum_{u \in \mathcal{O}_{k-1}} t_u^r \le M_{k-1}^{r-1}\, r! \sum_{u \in \mathcal{O}_{k-1}} \binom{t_u + r - 1}{r} \le M_{k-1}^{r-1}\, r!\,\bigl(1 + (t_1 - 1)w\bigr).\]
-(This inequality is formally verified in Lean as \texttt{holder\_recurrence\_exact} for the exact rising-factorial step, and \texttt{t1\_pow\_le\_fact\_mul\_w} proves $t_1^{r-1} \le r!\,w$.) Since $1 + (t_1 - 1)w \le t_1 w \le w (r!\,w)^{1/(r-1)}$, we get
+For~\eqref{eq:holder-step}, apply H\"older's inequality with conjugate exponents $p = r$ and $q = r/(r-1)$ to $M_k = \sum_{u \in \mathcal{O}_{k-1}} t_u^{(k)}$:
+\[M_k^r \le M_{k-1}^{r-1} \sum_{u \in \mathcal{O}_{k-1}} \bigl(t_u^{(k)}\bigr)^r \le M_{k-1}^{r-1}\, r! \sum_{u \in \mathcal{O}_{k-1}} \binom{t_u^{(k)} + r - 1}{r} \le M_{k-1}^{r-1}\, r!\,\bigl(1 + (t_1^{(k)} - 1)w\bigr).\]
+Since $1 + (t_1^{(k)} - 1)w \le t_1^{(k)} w \le w (r!\,w)^{1/(r-1)}$, we obtain
 \[M_k^r \le M_{k-1}^{r-1} (r!\,w)^{\frac{r}{r-1}}, \qquad \text{hence} \qquad M_k \le M_{k-1}^{\frac{r-1}{r}} (r!\,w)^{\frac{1}{r-1}}.\]
 Iterating this recurrence from $k = 1$ ($r = n$, $M_0 = 1$) down to $k$ ($r = n - k + 1$), the exponent multiplying $\ln(j!\,w)$ telescopes via
 \[\frac{1}{j-1}\prod_{s=r}^{j-1} \frac{s-1}{s} = \frac{1}{j-1}\cdot\frac{r-1}{j-1} = \frac{r-1}{(j-1)^2}\]
-(formalized as \texttt{holder\_exponent\_telescope}), establishing~\eqref{eq:zeta2-prod}. Setting $k = n - 1$ ($r = 2$) gives~\eqref{eq:mn-1}. For the uniform bound on $H_{n-1}^{(2)}$, we have
-\[H_{n-1}^{(2)} = \sum_{m=1}^{n-1} \frac{1}{m^2} \le 1 + \frac{1}{4} + \sum_{m=3}^{n-1} \frac{1}{m(m-1)} = \frac{7}{4} - \frac{1}{n-1} < \frac{7}{4} < 2\]
-for every $n \ge 2$ (with $H_{n-1}^{(2)} < 2$ formalized as \texttt{harmonic\_sq\_lt\_two}).
+(with the empty product at $j = r$ equal to $1$), establishing~\eqref{eq:zeta2-prod}. Setting $k = n - 1$ ($r = 2$) gives~\eqref{eq:mn-1}. For the uniform exponent bound, at $n = 2$ we have $H_1^{(2)} = 1 < \frac{7}{4}$, and for every $n \ge 3$,
+\[H_{n-1}^{(2)} = 1 + \frac{1}{4} + \sum_{m=3}^{n-1} \frac{1}{m^2} \le 1 + \frac{1}{4} + \sum_{m=3}^{n-1}\left(\frac{1}{m-1} - \frac{1}{m}\right) = \frac{7}{4} - \frac{1}{n-1} < \frac{7}{4} < 2.\]
 
-\emph{Part (c).} Suppose $n \ge 3$ and $k = n - 1$ ($r = 2$). Note that $M_1 = t_1 \ge 2$ since $L \subseteq \mm_S^2$, and $M_{k} \ge M_{k-1}$ for all $k$, so $M = M_{n-2} \ge 2$. Write $\ell = M_{n-1} = \sum_{u \in \mathcal{O}_{n-2}} t_u$ and write $t_1$ for the value at $u = 1$. Part (a) states that
-\[\sum_{u \in \mathcal{O}_{n-2}} \frac{t_u(t_u + 1)}{2} \le 1 + (t_1 - 1)w, \qquad 1 \le t_u \le t_1.\]
-Multiply by $2$:
-\[\sum_{u \in \mathcal{O}_{n-2}} t_u^2 + \ell \le 2 + 2(t_1 - 1)w.\]
-Split off the $u = 1$ term and apply the discrete Cauchy and Schwarz inequality to the remaining $M - 1$ terms (whose sum is $\ell - t_1$):
-\[t_1^2 + \frac{(\ell - t_1)^2}{M - 1} + \ell \le 2 + 2(t_1 - 1)w.\]
-Multiplying by $M - 1 > 0$ gives the quadratic inequality in $t_1$:
-\[M t_1^2 - 2\bigl(\ell + (M-1)w\bigr) t_1 + \ell^2 + (M-1)\bigl(\ell + 2w - 2\bigr) \le 0.\]
+\emph{Part (c).} Suppose $n \ge 3$ and $k = n - 1$ ($r = 2$). Because $L \subseteq \mm_S^2$, we have $M_1 = t_1^{(1)} \ge 2$, and since $M_s \ge M_{s-1}$ for all $s$, it follows that $M = M_{n-2} \ge M_1 \ge 2$. Write $\ell = M_{n-1} = \sum_{u \in \mathcal{O}_{n-2}} t_u^{(n-1)}$ and $t = t_1^{(n-1)}$. Part (a) gives
+\[\sum_{u \in \mathcal{O}_{n-2}} \frac{t_u^{(n-1)}(t_u^{(n-1)} + 1)}{2} \le 1 + (t - 1)w.\]
+Multiplying by $2$, separating the $u = 1$ term, and applying the Cauchy and Schwarz inequality to the remaining $M - 1 \ge 1$ terms (whose sum is $\ell - t$) yields
+\[t^2 + \frac{(\ell - t)^2}{M - 1} + \ell \le 2 + 2(t - 1)w.\]
+Multiplying by $M - 1 > 0$ gives the quadratic inequality in $t$:
+\[M t^2 - 2\bigl(\ell + (M-1)w\bigr) t + \ell^2 + (M-1)\bigl(\ell + 2w - 2\bigr) \le 0.\]
 Its reduced discriminant must be nonnegative:
-\[0 \le \bigl(\ell + (M-1)w\bigr)^2 - M\ell^2 - M(M-1)(\ell + 2w - 2)\]
-\[= (M-1)\bigl(-\ell^2 + (2w - M)\ell + (M-1)w^2 - 2Mw + 2M\bigr).\]
+\begin{align*}
+0 &\le \bigl(\ell + (M-1)w\bigr)^2 - M\ell^2 - M(M-1)(\ell + 2w - 2) \\
+  &= (M-1)\bigl(-\ell^2 + (2w - M)\ell + (M-1)w^2 - 2Mw + 2M\bigr).
+\end{align*}
 Dividing by $M - 1 > 0$, multiplying by $4$, and completing the square in $\ell$ yields
 \begin{align*}
 (2\ell - 2w + M)^2
 &\le (2w - M)^2 + 4(M-1)w^2 - 8Mw + 8M \\
-&= M(4w^2 - 12w + M + 8) = M\bigl((2w - 3)^2 + M - 1\bigr).
+&= M(4w^2 - 12w + M + 8) = M\bigl((2w - 3)^2 + M - 1\bigr),
 \end{align*}
-This establishes~\eqref{eq:ellipse}, which is formalized over $\ZZ$ in Lean as \texttt{master\_ellipse\_int} and \texttt{master\_\allowbreak ellipse\_\allowbreak from\_\allowbreak list}.
+establishing~\eqref{eq:ellipse} and hence $M_{n-1} \le E(M, w)$. To verify monotonicity of $E(M, w)$ in $M \ge 1$, put $A = (2w - 3)^2 - 1 \ge 0$ (for $w \ge 2$). The derivative of the unrounded expression $\bigl(2w - M + \sqrt{M(M+A)}\bigr)/2$ with respect to $M$ is
+\[-\frac{1}{2} + \frac{2M + A}{4\sqrt{M(M+A)}},\]
+which is nonnegative (and strictly positive for $w \ge 3$, where $A \ge 8 > 0$) because $(2M+A)^2 - 4M(M+A) = A^2 \ge 0$. Taking the floor preserves nondecreasing monotonicity.
 
 \emph{Part (d).} Since $L$ is a lexsegment ideal, it is strongly stable, so the Eliahou and Kervaire resolution~\cite{EliahouKervaire1990} gives
 \[b_j^S(L) = \sum_{g \in G(L)} \binom{\max(g) - 1}{j} \qquad (0 \le j \le n - 1),\]
 where $G(L)$ is the minimal monomial generating set of $L$ and $\max(g) = \max\{s : x_s \mid g\}$. For each $k \in \{0, 1, \ldots, n-1\}$, a monomial $g = u x_{k+1}^c$ ($u \in \kk[x_1, \ldots, x_k]$, $c \ge 1$) belongs to $G(L)$ if and only if $u x_{k+1}^c \in L$, $u x_{k+1}^{c-1} \notin L$, and $(u/x_s)x_{k+1}^c \notin L$ for all $s \le k$ dividing $u$. The third condition is automatic from the second by strong stability, since $(u/x_s)x_{k+1}^c \in L$ implies $u x_{k+1}^{c-1} \in L$. Because $L$ is Artinian, each $u \in \mathcal{O}_k$ determines a unique such exponent $c \ge 1$, while no $u \in L$ does. Therefore $|\{g \in G(L) : \max(g) = k + 1\}| = M_k$. In particular, $M_0 = 1$ contributes $\binom{0}{j} = \mathbf{1}_{j=0}$, giving the equality in~\eqref{eq:ek-collapse}. Finally, since $1 = M_0 \le M_1 \le \cdots \le M_{n-1}$, the hockey-stick identity gives
-\[b_j^S(L) \le \sum_{k=0}^{n-1} \binom{k}{j} M_{n-1} = \binom{n}{j+1} M_{n-1}\]
-(formalized as \texttt{hockey\_stick} and \texttt{iterated\_hyperplane\_bound}).
+\[b_j^S(L) \le \sum_{k=0}^{n-1} \binom{k}{j} M_{n-1} = \binom{n}{j+1} M_{n-1}. \qedhere\]
 \end{proof}
 
-\section{Proofs of Theorems~\ref{thm:uniform} and~\ref{thm:fixede}}
+\section{Proofs of Theorems~\ref{thm:uniform} and~\ref{thm:fixede}}\label{sec:uniform}
 
 \begin{proof}[Proof of Theorem~\ref{thm:uniform}]
-Let $\Gamma$ be a numerical semigroup of width $w \ge 3$ and embedding dimension $e$, and let $n = e - 1 \le w$. If $e \le 3$, then by Herzog~\cite{Herzog1970} we have $b_1(R_\Gamma) \le 3$, $b_2(R_\Gamma) \le 2$, and $b_i(R_\Gamma) = 0$ for $i \ge 3$. For every $w \ge 3$, the first factor $(2!\,w)^1 = 2w \ge 6$ already exceeds $3$, and $\binom{w}{1}, \binom{w}{2} \ge 3$, so~\eqref{eq:uniform} holds trivially.
+Let $\Gamma$ be a numerical semigroup of width $w \ge 3$ and embedding dimension $e$, and let $n = e - 1 \le w$. If $e \le 3$, then by Herzog~\cite{Herzog1970} we have $b_1(R_\Gamma) \le 3$, $b_2(R_\Gamma) \le 2$, and $b_i(R_\Gamma) = 0$ for $i \ge 3$. For every $w \ge 3$, the first factor $(2!\,w)^1 = 2w \ge 6$ already exceeds $3$, and $\binom{w}{1}, \binom{w}{2} \ge 3$, so $b_i(R_\Gamma) \le \binom{w}{i}P(w)$ holds for all $i \ge 1$.
 
-Assume now that $e \ge 4$ (so $3 \le n \le w$). For $i > w$, we have $i > n = \pdim_P(R_\Gamma)$, so $b_i(R_\Gamma) = 0$. For $1 \le i \le n$, Lemma~\ref{lem:reduction} and Theorem~\ref{thm:master}(b),(d) give
-\[b_i(R_\Gamma) \le b_{i-1}^Q(L) \le \binom{n}{i} M_{n-1} \le \binom{n}{i}\prod_{j=2}^{n}(j!\,w)^{\frac{1}{(j-1)^2}} \le \binom{w}{i}\prod_{j=2}^{w}(j!\,w)^{\frac{1}{(j-1)^2}},\]
+Assume now that $e \ge 4$ (so $3 \le n \le w$). For $i > n = \pdim_P(R_\Gamma)$, we have $b_i(R_\Gamma) = 0 \le \binom{w}{i}P(w)$. For $1 \le i \le n$, Lemma~\ref{lem:reduction} and Theorem~\ref{thm:master}(b),(d) give
+\[b_i(R_\Gamma) \le b_{i-1}^Q(L) \le \binom{n}{i} M_{n-1} \le \binom{n}{i}\prod_{j=2}^{n}(j!\,w)^{\frac{1}{(j-1)^2}} \le \binom{w}{i} P(w),\]
 since $\binom{n}{i} \le \binom{w}{i}$ and every factor $(j!\,w)^{1/(j-1)^2}$ exceeds $1$.
 
-It remains to prove the strict inequality
+Next we prove the strict inequality
 \begin{equation}\label{eq:log-ineq}
-F(w) := \sum_{j=2}^{w} \frac{\ln(j!) + \ln w}{(j-1)^2} < \sqrt{2w}\,\ln(3\ee) \qquad \text{for all } w \ge 3.
+F(w) := \ln P(w) = \sum_{j=2}^{w} \frac{\ln(j!) + \ln w}{(j-1)^2} < \sqrt{2w}\,\ln(3\ee) \qquad \text{for all } w \ge 3.
 \end{equation}
-For $3 \le w \le 16$,~\eqref{eq:log-ineq} is verified by exact integer rational arithmetic in \texttt{scripts/verify\_\allowbreak zero\_\allowbreak float.py}, using $\ee > 271/100$, upper rational bounds on $(j!\,w)^{1/(j-1)^2}$ with denominator $10^{12}$, and $\lfloor 10\sqrt{2w}\rfloor/10 \le \sqrt{2w}$.
+For the finite range $3 \le w \le 16$,~\eqref{eq:log-ineq} is checked by exact integer arithmetic using ceiling $s$-th roots $A_{j,w} = \lceil (j!\,w\,Q^s)^{1/s}\rceil$ with $s = (j-1)^2$ and $Q = 10^{12}$, $d_w = \lfloor 10\sqrt{2w}\rfloor$, and the rational lower bound $3\ee > 813/100$ (since $\ee > 271/100$):
+\[100^{d_w}\Bigl(\prod_{j=2}^{w} A_{j,w}\Bigr)^{10} < 813^{d_w} Q^{10(w-1)}\]
+holds for every integer $3 \le w \le 16$ (Table~\ref{tab:base-thm12}; also verified in \texttt{scripts/verify\_zero\_float.py}).
 
-For $w \ge 16$, we give a purely analytical proof. For every integer $j \ge 2$, we have $j! = 1 \cdot 2 \cdots j \le j^{j-1}$, so $\ln(j!)/(j-1)^2 \le \ln j/(j-1)$. Putting $m = j - 1$, the function $x \mapsto \ln(x+1)/x$ is strictly decreasing on $[1, \infty)$ because its derivative is $\bigl(\frac{x}{x+1} - \ln(x+1)\bigr)/x^2 < 0$ (since $\ln(1+x) > x/(1+x)$ for $x > 0$). Hence
+For $w \ge 16$, we give a purely analytical proof. For every integer $j \ge 2$, we have $j! = 1 \cdot 2 \cdots j \le j^{j-1}$, so $\ln(j!)/(j-1)^2 \le \ln j/(j-1)$. Setting $m = j - 1$, the function $x \mapsto \ln(x+1)/x$ is strictly decreasing on $[1, \infty)$ because its derivative is $\bigl(\frac{x}{x+1} - \ln(x+1)\bigr)/x^2 < 0$ (as $\ln(1+x) > x/(1+x)$ for $x > 0$). Hence
 \[\sum_{j=2}^{w} \frac{\ln j}{j-1} = \sum_{m=1}^{w-1} \frac{\ln(m+1)}{m} \le \ln 2 + \int_1^{w-1} \frac{\ln(x+1)}{x}\,dx.\]
 Using $\ln(x+1) = \ln x + \ln(1 + 1/x) \le \ln x + 1/x$ on $[1, w]$, we obtain
 \[\sum_{j=2}^{w} \frac{\ln j}{j-1} \le \ln 2 + \int_1^w \left(\frac{\ln x}{x} + \frac{1}{x^2}\right)dx = \ln 2 + \frac{1}{2}(\ln w)^2 + 1 - \frac{1}{w} \le \frac{1}{2}(\ln w)^2 + 2,\]
 since $\ln 2 < 1$. Combining this with $H_{w-1}^{(2)} < 2$ gives
 \[F(w) \le \frac{1}{2}(\ln w)^2 + 2\ln w + 2 \qquad \text{for all } w \ge 2.\]
-Define $g(w) = \sqrt{2w}\,\ln(3\ee) - \bigl(\frac{1}{2}(\ln w)^2 + 2\ln w + 2\bigr)$. Then
-\[w\,g'(w) = \frac{1}{2}\sqrt{2w}\,\ln(3\ee) - \ln w - 2.\]
-Since $3\ee > 3 \cdot 2.7 = 8.1 > \ee^2$ (as $\ee < 2.72$ implies $\ee^2 < 7.40$), we have $\frac{1}{2}\ln(3\ee) > 1$, so $w\,g'(w) > \sqrt{2w} - \ln w - 2$. Let $h(w) = \sqrt{2w} - \ln w - 2$; its derivative is $h'(w) = (\sqrt{w} - \sqrt{2})/(w\sqrt{2}) > 0$ for all $w > 2$. At $w = 16$, since $16 < \ee^{2.8} < 16.45$ and $\sqrt{32} > 5.65$, we have $h(16) > 5.65 - 2.8 - 2 = 0.85 > 0$, so $g'(w) > 0$ for all $w \ge 16$. Moreover, $3\ee > 8.1 > \ee^{2.09}$ gives $\ln(3\ee) > 2.09$, hence
+Define $g(w) = \sqrt{2w}\,\ln(3\ee) - \bigl(\frac{1}{2}(\ln w)^2 + 2\ln w + 2\bigr)$, so $w\,g'(w) = \frac{1}{2}\sqrt{2w}\,\ln(3\ee) - \ln w - 2$. By elementary Taylor bounds (verified rationally in \texttt{scripts/verify\_zero\_float.py}), we have $2.71 < \ee < 2.72$, hence $3\ee > 8.1 > \ee^{2.09} > \ee^2$ (since $\ee^2 < 2.72^2 = 7.3984 < 8.1$), and $16 < \ee^{2.8}$. Thus $\frac{1}{2}\ln(3\ee) > 1$, so $w\,g'(w) > h(w) := \sqrt{2w} - \ln w - 2$. Since $h'(w) = (\sqrt{w} - \sqrt{2})/(w\sqrt{2}) > 0$ for all $w > 2$, and at $w = 16$ we have $\sqrt{32} > 5.65$ (as $5.65^2 = 31.9225 < 32$), we obtain $h(16) > 5.65 - 2.8 - 2 = 0.85 > 0$, whence $g'(w) > 0$ for all $w \ge 16$. Moreover,
 \[g(16) > 5.65 \cdot 2.09 - \bigl(\tfrac{1}{2}(2.8)^2 + 2(2.8) + 2\bigr) = 11.8085 - 11.52 = 0.2885 > 0.\]
-By monotonicity, $g(w) > 0$ for all $w \ge 16$. This proves~\eqref{eq:log-ineq} for all $w \ge 3$ and gives the claimed asymptotic order $\exp(\frac{1}{2}(\ln w)^2 + O(\ln w))$.
+By monotonicity, $g(w) > 0$ for all $w \ge 16$, completing the proof of~\eqref{eq:log-ineq}. For $1 \le i \le w$, $\binom{w}{i} > 0$, so $\binom{w}{i}P(w) < \binom{w}{i}(3\ee)^{\sqrt{2w}}$.
+
+Finally, to establish the asymptotic equality $F(w) = \frac{1}{2}(\ln w)^2 + O(\ln w)$, observe that for every $j \ge 2$,
+\[\ln(j!) = \sum_{s=2}^{j} \ln s \ge \int_1^j \ln x\,dx = j\ln j - j + 1.\]
+Putting $m = j - 1 \ge 1$, since $j\ln j - j + 1 \ge m\ln m - m$ (as $j > m$ and $\ln j > \ln m$, while $j\ln j - j - (m\ln m - m) = \int_m^j \ln x\,dx \ge 0$), we get $\ln(j!)/(j-1)^2 \ge (\ln m - 1)/m$. Therefore
+\[F(w) \ge \sum_{m=1}^{w-1} \frac{\ln m}{m} - \sum_{m=1}^{w-1} \frac{1}{m} \ge \int_1^{w-1} \frac{\ln x}{x}\,dx - (1 + \ln w) = \frac{1}{2}\bigl(\ln(w-1)\bigr)^2 - \ln w - 1,\]
+which combined with the upper bound gives $F(w) = \frac{1}{2}(\ln w)^2 + O(\ln w)$.
 \end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Base cases $3 \le w \le 16$ for~\eqref{eq:log-ineq} with $d_w = \lfloor 10\sqrt{2w}\rfloor$. The displayed margins are $50$-digit \texttt{mpmath} reference values; exact strict inequality is certified by integer comparison with $Q = 10^{12}$ and $3\ee > 813/100$.}
+\label{tab:base-thm12}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$w$ & $d_w$ & Margin & Status & $w$ & $d_w$ & Margin & Status \\
+\midrule
+3 & 24 & 2.626 & Pass & 10 & 44 & 2.944 & Pass \\
+4 & 28 & 2.555 & Pass & 11 & 46 & 3.056 & Pass \\
+5 & 31 & 2.552 & Pass & 12 & 48 & 3.173 & Pass \\
+6 & 34 & 2.591 & Pass & 13 & 50 & 3.294 & Pass \\
+7 & 37 & 2.657 & Pass & 14 & 52 & 3.417 & Pass \\
+8 & 40 & 2.741 & Pass & 15 & 54 & 3.542 & Pass \\
+9 & 42 & 2.838 & Pass & 16 & 56 & 3.669 & Pass \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{proof}[Proof of Theorem~\ref{thm:fixede}]
 Fix $e \ge 4$ and $n = e - 1$. By Lemma~\ref{lem:reduction} and Theorem~\ref{thm:master}(b),(d), for any numerical semigroup $\Gamma$ with $e(\Gamma) = e$, width $w$, and any $1 \le i \le n$,
 \[b_i(R_\Gamma) \le \binom{n}{i} C_n w^{H_{n-1}^{(2)}}.\]
 Consider the ratio
 \[\rho_i(w) = \frac{i\binom{w+1}{i+1}}{\binom{n}{i} C_n w^{H_{n-1}^{(2)}}}.\]
-As $w$ increases to $w + 1$, the numerator is multiplied by $\frac{w+2}{w+1-i} \ge \frac{w+2}{w} = 1 + \frac{2}{w}$ (with equality at $i = 1$), whereas the denominator is multiplied by $(1 + 1/w)^{H_{n-1}^{(2)}} < (1 + 1/w)^{7/4}$. For every $w \ge 15$, using $\ln(1 + 2/w) \ge \frac{2}{w+2}$ and $\ln(1 + 1/w) \le \frac{1}{w}$, we have
+Restrict to $w \ge \max(15, n)$ so that $\binom{w+1}{i+1} > 0$ for every $1 \le i \le n$. As $w$ increases to $w + 1$, the numerator is multiplied by $\frac{w+2}{w+1-i} \ge \frac{w+2}{w} = 1 + \frac{2}{w}$ (with equality at $i = 1$), whereas the denominator is multiplied by $(1 + 1/w)^{H_{n-1}^{(2)}} < (1 + 1/w)^{7/4}$. Using $\ln(1 + 2/w) \ge \frac{2}{w+2}$ and $\ln(1 + 1/w) \le \frac{1}{w}$, we obtain
 \[\ln\!\left(1 + \frac{2}{w}\right) - \frac{7}{4}\ln\!\left(1 + \frac{1}{w}\right) \ge \frac{2}{w+2} - \frac{7}{4w} = \frac{w - 14}{4w(w+2)} > 0.\]
-Hence $\rho_i(w)$ is strictly increasing for all $w \ge 15$ and all $1 \le i \le n$. Moreover, since $n \ge 3$, we have $C_n \ge 2 \cdot 6^{1/4} > 3$ (as $2^4 \cdot 6 = 96 > 81 = 3^4$) and $H_{n-1}^{(2)} \ge \frac{5}{4}$, so at $i = 1$ the inequality $\rho_1(w) > 1$ requires $\frac{w(w+1)}{2} > 9 w^{5/4} > 9w$, forcing $w + 1 > 18$, i.e., $w \ge 18$. Therefore $W_{\mathrm{cf}}(e) \ge 18 > 15$ automatically for every $e \ge 4$. Because $H_{n-1}^{(2)} < \frac{7}{4} < 2 \le i + 1$ for all $i \ge 1$, we have $\lim_{w \to \infty} \rho_i(w) = \infty$, so $W_{\mathrm{cf}}(e)$ is finite, and by monotonicity $\rho_i(w) > 1$ for all $w \ge W_{\mathrm{cf}}(e)$ and all $1 \le i \le n$.
+Hence $\rho_i(w)$ is strictly increasing for all $w \ge \max(15, n)$ and all $1 \le i \le n$. Moreover, since $n \ge 3$, we have $C_n \ge 2 \cdot 6^{1/4} > 3$ (as $2^4 \cdot 6 = 96 > 81 = 3^4$) and $H_{n-1}^{(2)} \ge \frac{5}{4}$, so at $i = 1$ the condition $\rho_1(w) > 1$ implies $\frac{w(w+1)}{2} > 9 w^{5/4} > 9w$, forcing $w + 1 > 18$, i.e., $w \ge 18$. Thus $W_{\mathrm{cf}}(e) \ge \max(18, e)$ automatically. Because $H_{n-1}^{(2)} < \frac{7}{4} < 2 \le i + 1$ for all $i \ge 1$, we have $\lim_{w \to \infty} \rho_i(w) = \infty$, so $W_{\mathrm{cf}}(e)$ is finite, and by monotonicity $\rho_i(w) > 1$ for all $w \ge W_{\mathrm{cf}}(e)$ and all $1 \le i \le n$.
 
-Table~\ref{tab:thresholds} records the exact values of $W_{\mathrm{cf}}(e)$ and $W_{\mathrm{chain}}(e)$ for $e = 4, \ldots, 10$, verified by exact zero-float integer arithmetic in \texttt{scripts/verify\_zero\_float.py} across every integer $w$ in $[W_{\mathrm{chain}}(e), W_{\mathrm{cf}}(e)]$. Note that $W_{\mathrm{chain}}(e)$ uses the exact inductive sequence obtained by replacing each $M_k$ with the largest integer satisfying~\eqref{eq:holder-step} (or~\eqref{eq:ellipse} at $k = n - 1$), together with the maximal $t_1$ satisfying~\eqref{eq:simplicial}.
+To define the sharpened inductive-chain threshold $W_{\mathrm{chain}}(e)$, set
+\[T_r(w) := \max\left\{t \in \ZZ_{\ge 1} : \binom{t + r - 1}{r} \le 1 + (t - 1)w\right\},\]
+and define recursively $U_0 = 1$, $U_1 = T_n(w)$,
+\[U_k = \min\!\left(U_{k-1} T_r(w),\; \left\lfloor \bigl(U_{k-1}^{r-1}\, r!\, (1 + (T_r(w) - 1)w)\bigr)^{1/r} \right\rfloor\right) \qquad (2 \le k \le n - 2,\ r = n - k + 1),\]
+and $U_{n-1} = E(U_{n-2}, w)$ via~\eqref{eq:E-def}. By Theorem~\ref{thm:master}(a),(b),(c) and the monotonicity of $E(\cdot, w)$ and the right-hand sides in $M_{k-1}$ and $t_1^{(k)}$, every Artinian lexsegment ideal $L \subseteq \mm_Q^2$ with $\HS(Q/L, d) \le 1 + dw$ satisfies $M_k \le U_k$ for all $0 \le k \le n - 1$. Then $W_{\mathrm{chain}}(e)$ is the least integer such that $\mathbf{1}_{i=1} + \sum_{k=1}^{n-1} \binom{k}{i-1} U_k < i\binom{w+1}{i+1}$ holds for all $1 \le i \le n$ and all integers $w \in [W_{\mathrm{chain}}(e), W_{\mathrm{cf}}(e)]$. Table~\ref{tab:thresholds} reports $W_{\mathrm{cf}}(e)$ (certified by two-sided rational root enclosures with denominator $Q = 10^8$: ceiling roots certify success at $W_{\mathrm{cf}}(e)$ and floor roots certify failure at $W_{\mathrm{cf}}(e) - 1$) and $W_{\mathrm{chain}}(e)$ for $e = 4, \ldots, 10$.
 \end{proof}
 
 \begin{table}[ht]
 \centering
-\caption{Exact thresholds for fixed embedding dimension $e = 4, \ldots, 10$ ($n = e - 1$). The exponent $H_{n-1}^{(2)}$ and constant $C_n$ are $50$-digit \texttt{mpmath} display cross-checks; $W_{\mathrm{chain}}(e)$ and $W_{\mathrm{cf}}(e)$ are verified exactly with zero floats across all $w \in [W_{\mathrm{chain}}(e), W_{\mathrm{cf}}(e)]$.}
+\caption{Thresholds for fixed embedding dimension $e = 4, \ldots, 10$ ($n = e - 1$). The displayed values of $H_{n-1}^{(2)}$ (rounded to five decimals) and $C_n$ are $50$-digit \texttt{mpmath} reference values; $W_{\mathrm{cf}}(e)$ is certified two-sidedly by exact rational floor/ceiling roots, and $W_{\mathrm{chain}}(e)$ is computed using the exact capped recurrence above across $[e-1, W_{\mathrm{cf}}(e)]$.}
 \label{tab:thresholds}
 \begin{tabular}{@{}rrrrrr@{}}
 \toprule
 $e$ & $n$ & $H_{n-1}^{(2)}$ & $C_n$ & $W_{\mathrm{chain}}(e)$ & $W_{\mathrm{cf}}(e)$ \\
 \midrule
-4 & 3 & 1.25 & 3.130169 & 4 & 49 \\
+4 & 3 & 1.25000 & 3.130169 & 4 & 49 \\
 5 & 4 & 1.36111 & 4.455789 & 10 & 268 \\
 6 & 5 & 1.42361 & 6.009986 & 23 & 1218 \\
 7 & 6 & 1.46361 & 7.819280 & 54 & 4753 \\
-8 & 7 & 1.49138 & 9.908594 & 110 & 16282 \\
-9 & 8 & 1.51179 & 12.302751 & 212 & 50015 \\
-10 & 9 & 1.52742 & 15.027044 & 432 & 140134 \\
+8 & 7 & 1.49139 & 9.908594 & 109 & 16282 \\
+9 & 8 & 1.51180 & 12.302751 & 210 & 50015 \\
+10 & 9 & 1.52742 & 15.027044 & 429 & 140134 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\section{Exact Characterization for Arithmetic Sequences}\label{sec:equality}
+\section{Equality Characterization for Arithmetic Sequences}\label{sec:equality}
 
-Whenever $e = w + 1$ (which holds for the boundary cases $(e, w) = (4, 3)$ and $(e, w) = (5, 4)$), the $w$ generators $a_1, \ldots, a_w$ lie in the $w$-element set $\{m+1, \ldots, m+w\}$, so $\Gamma$ is necessarily the arithmetic sequence $\Gamma = \langle m, m+1, \ldots, m+w\rangle$ with $m \ge w + 1$. We prove its complete Betti classification over every field $\kk$ directly.
+Whenever $e = w + 1$ (which holds for the boundary cases $(e, w) = (4, 3)$ and $(e, w) = (5, 4)$), the $w$ generators $a_1, \ldots, a_w$ lie in the $w$-element set $\{m+1, \ldots, m+w\}$, so $\Gamma$ is necessarily the arithmetic sequence $\Gamma = \langle m, m+1, \ldots, m+w\rangle$ with $m \ge w + 1$. We establish the exact equality characterization for~\eqref{eq:hs-conj} in this family over every field $\kk$ (for complete Betti formulas of arithmetic sequences, see~\cite{GSS2013} and~\cite[Propositions~2.7 and~2.8]{HerzogStamate2014}).
 
 \begin{proposition}[Arithmetic sequences $\langle m, m+1, \ldots, m+w\rangle$]\label{prop:arith}
 Let $w \ge 2$ and $m \ge w + 1$, and write $m = wq + r$ with $q \ge 1$ and $1 \le r \le w$. Let $\Gamma = \langle m, m+1, \ldots, m+w\rangle \subseteq \NN$ and let $\kk$ be any field.
 \begin{enumerate}
 \item[(a)] If $r = 1$ (i.e., $m \equiv 1 \pmod{w}$), then for every $1 \le i \le w$,
 \[b_i(R_\Gamma) = b_i(\gr_{\mm}(\overline{R}_\Gamma)) = i\binom{w+1}{i+1}.\]
-\item[(b)] If $2 \le r \le w$, then for $\succ = \mathrm{deglex}$ with $y_1 > \cdots > y_w$, the initial ideal of $(\overline{I}_\Gamma)^*$ in $Q = \kk[y_1, \ldots, y_w]$ is
+\item[(b)] If $2 \le r \le w$, then for graded reverse lexicographic order ($\mathrm{degrevlex}$) with $y_1 > y_2 > \cdots > y_w$, the initial ideal of $(\overline{I}_\Gamma)^*$ in $Q = \kk[y_1, \ldots, y_w]$ is
 \begin{equation}\label{eq:jwr}
 J_{w,r}(q) = (y_1, \ldots, y_{w-1})^2 + y_w^q(y_r, \ldots, y_{w-1}, y_w).
 \end{equation}
@@ -311,210 +349,286 @@ Its LCM lattice is isomorphic to that of $J_{w,r}(1)$ independently of $q \ge 1$
 \end{proposition}
 
 \begin{proof}
-Write $a_j = m + j$ for $1 \le j \le w$. Observe that for all $1 \le i \le j \le w - 1$:
+Write $a_j = m + j$ for $1 \le j \le w$. For all $1 \le i \le j \le w - 1$:
 \begin{itemize}
 \item if $i + j \le w$, then $a_i + a_j = 2m + i + j = m + a_{i+j} \in m + \Gamma$, so $y_i y_j \in (\overline{I}_\Gamma)^*$;
 \item if $i + j > w$, then $a_i + a_j = (m+w) + (m + i + j - w) = a_w + a_{i+j-w}$, so the quadratic binomial $y_i y_j - y_w y_{i+j-w}$ lies in $(\overline{I}_\Gamma)^*$.
 \end{itemize}
-Let $I_2 \subseteq Q$ be the homogeneous ideal generated by these $\binom{w}{2}$ quadratic forms. Define a standard graded commutative $\kk$-algebra structure on the free $\kk[y_w]$-module $M = \kk[y_w] e_0 \oplus \bigoplus_{j=1}^{w-1} \kk[y_w] e_j$ (with $\deg e_0 = 0$, $\deg e_j = 1$, $\deg y_w = 1$) by setting $e_0$ to be the identity and
+Let $I_2 \subseteq Q$ be the homogeneous ideal generated by these $\binom{w}{2}$ quadratic forms. Define a standard graded commutative $\kk$-algebra structure on the free $\kk[y_w]$-module $M = \kk[y_w] e_0 \oplus \bigoplus_{j=1}^{w-1} \kk[y_w] e_j$ (with $\deg e_0 = 0$, $\deg e_j = 1$, $\deg y_w = 1$) by making $e_0$ the identity and setting
 \[e_i e_j = \begin{cases} 0 & \text{if } i + j \le w, \\ y_w e_{i+j-w} & \text{if } i + j > w \end{cases} \qquad (1 \le i, j \le w - 1).\]
-For any $1 \le i, j, \ell \le w - 1$, since $\ell \le w - 1 < w$, the inequality $i + j + \ell > 2w$ implies $i + j > w$; thus $(e_i e_j)e_\ell$ equals $y_w^2 e_{i+j+\ell-2w}$ if $i + j + \ell > 2w$ and $0$ otherwise, which is symmetric in $(i, j, \ell)$ and therefore associative. The canonical surjection $Q/I_2 \twoheadrightarrow M$ ($y_j \mapsto e_j$ for $j < w$, $y_w \mapsto y_w$) is an isomorphism because the quadratic relations rewrite every product $y_i y_j$ ($i, j < w$) into $\{0, y_w y_\ell\}$, so the classes of $\{y_w^k, y_w^k y_1, \ldots, y_w^k y_{w-1}\}$ span $Q/I_2$ over $\kk$. Hence $A := Q/I_2 \cong M$ is a free $\kk[y_w]$-module of rank $w$; in particular, $y_w$ is a non-zerodivisor on $A$ and $A/(y_w) \cong \kk[y_1, \ldots, y_{w-1}]/(y_1, \ldots, y_{w-1})^2$.
+For any $1 \le i, j, \ell \le w - 1$, since $\ell \le w - 1 < w$, the inequality $i + j + \ell > 2w$ implies $i + j > w$; thus $(e_i e_j)e_\ell$ equals $y_w^2 e_{i+j+\ell-2w}$ if $i + j + \ell > 2w$ and $0$ otherwise, which is symmetric in $(i, j, \ell)$ and therefore associative. The canonical surjection $Q/I_2 \twoheadrightarrow M$ ($y_j \mapsto e_j$ for $j < w$, $y_w \mapsto y_w$) is an isomorphism because the quadratic relations rewrite every product $y_i y_j$ ($i, j < w$) into $\{0, y_w y_\ell\}$, so the classes of $\{y_w^k, y_w^k y_1, \ldots, y_w^k y_{w-1}\}$ span $Q/I_2$ over $\kk$ and map to a $\kk$-basis of $M$. Hence $A := Q/I_2 \cong M$ is a free $\kk[y_w]$-module of rank $w$; in particular, $y_w$ is a non-zerodivisor on $A$ and $A/(y_w) \cong \kk[y_1, \ldots, y_{w-1}]/(y_1, \ldots, y_{w-1})^2$.
 
 \emph{Proof of (a).} Suppose $r = 1$, so $m = wq + 1$. For every $1 \le j \le w$, we have
-\[q a_w + a_j = (q+1)m + qw + j = (q+2)m + (j - 1) \in m + \Gamma,\]
-so $y_w^q \mm_Q \subseteq (\overline{I}_\Gamma)^*$, hence $I_2 + y_w^q \mm_Q \subseteq (\overline{I}_\Gamma)^*$. In $A \cong M$, the ideal $y_w^q \mm_A$ kills $y_w^k e_0$ for $k \ge q+1$ and $y_w^k e_j$ for $k \ge q$, leaving a $\kk$-basis of size $1 + q + q(w-1) = wq + 1 = m = \dim_\kk(Q/(\overline{I}_\Gamma)^*)$. Therefore $(\overline{I}_\Gamma)^* = I_2 + y_w^q \mm_Q$ (and by the same dimension count, $\overline{I}_\Gamma$ itself is generated by the same homogeneous elements).
+\[q a_w + a_j = (q+1)m + qw + j = (q+2)m + (j - 1) \in m + \Gamma\]
+(equal to $(q+2)m$ for $j = 1$ and $(q+1)m + a_{j-1}$ for $j \ge 2$), so $y_w^q \mm_Q \subseteq (\overline{I}_\Gamma)^*$, hence $I_2 + y_w^q \mm_Q \subseteq (\overline{I}_\Gamma)^*$. In $A \cong M$, the ideal $y_w^q \mm_A$ kills $y_w^k e_0$ for $k \ge q+1$ and $y_w^k e_j$ for $k \ge q$, leaving a $\kk$-basis of size $1 + q + q(w-1) = wq + 1 = m = \dim_\kk(Q/(\overline{I}_\Gamma)^*)$. Therefore $(\overline{I}_\Gamma)^* = I_2 + y_w^q \mm_Q$, and by the same dimension count $\overline{I}_\Gamma$ itself is generated by the same homogeneous elements.
 
-Since $y_w$ is a non-zerodivisor on $A$ and $A/(y_w) \cong \kk[y_1,\ldots,y_{w-1}]/(y_1,\ldots,y_{w-1})^2$ has a $2$-linear Eagon and Northcott resolution, $\Tor_i^Q(\kk, A)$ is concentrated strictly in internal degree $i + 1$ with dimension $i\binom{w}{i+1}$ for $1 \le i \le w - 1$. From the short exact sequence $0 \to \mm_A \to A \to \kk \to 0$, for each $j \ge 0$ the segment
-\[\Tor_{j+1}^Q(\kk, A) \to \Tor_{j+1}^Q(\kk, \kk) \to \Tor_j^Q(\kk, \mm_A) \to \Tor_j^Q(\kk, A) \to \Tor_j^Q(\kk, \kk)\]
-has flanking terms concentrated in degrees $j+2$ and $j$, while the middle two terms sit in degree $j+1$. Hence every connecting map vanishes by degree, and $\Tor_j^Q(\kk, \mm_A)$ is concentrated strictly in degree $j + 1$ with dimension $\binom{w}{j+1} + j\binom{w}{j+1} = (j+1)\binom{w}{j+1}$.
+If $q = 1$, then $(\overline{I}_\Gamma)^* = \mm_Q^2$, and the Eliahou and Kervaire formula (Theorem~\ref{thm:master}(d) applied to $\mm_Q^2$, or direct inspection of its resolution) yields $b_i(R_\Gamma) = b_i(\gr_{\mm}(\overline{R}_\Gamma)) = i\binom{w+1}{i+1}$ for all $1 \le i \le w$.
 
-If $q = 1$, then $(\overline{I}_\Gamma)^* = \mm_Q^2$ and $b_i(Q/\mm_Q^2) = i\binom{w+1}{i+1}$. If $q \ge 2$, then $y_w^q \mm_A \cong \mm_A(-q)$, and the short exact sequence $0 \to \mm_A(-q) \to A \to Q/(\overline{I}_\Gamma)^* \to 0$ yields
+Assume $q \ge 2$. Since $y_w$ is a non-zerodivisor on $A$ and $A/(y_w) \cong \kk[y_1,\ldots,y_{w-1}]/(y_1,\ldots,y_{w-1})^2$ has a $2$-linear minimal resolution (again by the Eliahou and Kervaire resolution of the square of the maximal ideal in $w - 1$ variables), $\Tor_i^Q(\kk, A)$ is concentrated strictly in internal degree $i + 1$ with dimension $i\binom{w}{i+1}$ for $1 \le i \le w - 1$, while $\Tor_0^Q(\kk, A) = \kk$ sits in degree $0$. For the graded maximal ideal $\mm_A$ of $A$, we have $\Tor_0^Q(\kk, \mm_A) = \mm_A/\mm_A^2$, which is concentrated in degree $1$ with dimension $w = 1\cdot\binom{w}{1}$. For every $j \ge 1$, the short exact sequence $0 \to \mm_A \to A \to \kk \to 0$ induces
+\[\Tor_{j+1}^Q(\kk, A) \to \Tor_{j+1}^Q(\kk, \kk) \to \Tor_j^Q(\kk, \mm_A) \to \Tor_j^Q(\kk, A) \to \Tor_j^Q(\kk, \kk).\]
+Here $\Tor_{j+1}^Q(\kk, A)$ lies in degree $j + 2$, $\Tor_{j+1}^Q(\kk, \kk)$ and $\Tor_j^Q(\kk, A)$ both lie in degree $j + 1$, and $\Tor_j^Q(\kk, \kk)$ lies in degree $j$. Hence the two maps from the $\Tor$ groups of $A$ to those of $\kk$ vanish by degree, yielding a short exact sequence
+\[0 \to \Tor_{j+1}^Q(\kk, \kk) \to \Tor_j^Q(\kk, \mm_A) \to \Tor_j^Q(\kk, A) \to 0.\]
+Thus for every $j \ge 0$, $\Tor_j^Q(\kk, \mm_A)$ is concentrated strictly in degree $j + 1$ with dimension $\binom{w}{j+1} + j\binom{w}{j+1} = (j+1)\binom{w}{j+1}$.
+
+Since $y_w$ is regular on $A$, we have $y_w^q \mm_A \cong \mm_A(-q)$, and the short exact sequence $0 \to \mm_A(-q) \to A \to Q/(\overline{I}_\Gamma)^* \to 0$ yields, for every $1 \le i \le w$,
 \[\Tor_i^Q(\kk, \mm_A(-q)) \to \Tor_i^Q(\kk, A) \to \Tor_i^Q(\kk, Q/(\overline{I}_\Gamma)^*) \to \Tor_{i-1}^Q(\kk, \mm_A(-q)) \to \Tor_{i-1}^Q(\kk, A).\]
-The terms sit in degrees $i+1+q$, $i+1$, $i+q$, and $i$, respectively; since $q \ge 2$, both flanking maps vanish by degree. Thus for all $1 \le i \le w$,
+The terms $\Tor_i^Q(\kk, \mm_A(-q))$, $\Tor_i^Q(\kk, A)$, and $\Tor_{i-1}^Q(\kk, \mm_A(-q))$ lie in internal degrees $i + 1 + q$, $i + 1$, and $i + q$, respectively, while $\Tor_{i-1}^Q(\kk, A)$ lies in degree $i$ (for $i \ge 2$) or degree $0$ (for $i = 1$). Since $q \ge 2$, we have $i + 1 + q > i + 1$ and $i + q > \max(0, i)$, so both flanking maps vanish by degree. Therefore, for all $1 \le i \le w$,
 \[b_i(R_\Gamma) = b_i(\gr_{\mm}(\overline{R}_\Gamma)) = i\binom{w}{i+1} + i\binom{w}{i} = i\binom{w+1}{i+1}.\]
 
-\emph{Proof of (b).} Suppose $2 \le r \le w$, so $m = wq + r$. Every generator of $J_{w,r}(q)$ lies in $\operatorname{in}_{\mathrm{deglex}}((\overline{I}_\Gamma)^*)$:
+\emph{Proof of (b).} Suppose $2 \le r \le w$, so $m = wq + r$. Equip $Q = \kk[y_1, \ldots, y_w]$ with $\mathrm{degrevlex}$ and $y_1 > y_2 > \cdots > y_w$. Every generator of $J_{w,r}(q)$ lies in $\operatorname{in}_{\mathrm{degrevlex}}((\overline{I}_\Gamma)^*)$:
 \begin{itemize}
-\item $y_i y_j$ ($1 \le i \le j \le w - 1$) is either in $(\overline{I}_\Gamma)^*$ (if $i+j \le w$) or the leading term of $y_i y_j - y_w y_{i+j-w} \in (\overline{I}_\Gamma)^*$ (if $i+j > w$, since $y_w$ is the smallest variable);
-\item $y_w^q y_j$ ($r \le j \le w - 1$) satisfies $q a_w + a_j = (q+1)m + qw + j = (q+2)m + (j - r) \in m + \Gamma$, so $y_w^q y_j \in (\overline{I}_\Gamma)^*$;
-\item $y_w^{q+1}$ satisfies $(q+1)a_w = (q+1)m + qw + w = (q+2)m + (w - r) \in m + \Gamma$ (as $w - r \ge 0$), so $y_w^{q+1} \in (\overline{I}_\Gamma)^*$.
+\item $y_i y_j$ ($1 \le i \le j \le w - 1$) is either in $(\overline{I}_\Gamma)^*$ (if $i+j \le w$) or the leading term of $y_i y_j - y_w y_{i+j-w} \in (\overline{I}_\Gamma)^*$ (if $i+j > w$), because both monomials have degree $2$ and $y_w$ (the smallest variable) appears with exponent $1$ in $y_w y_{i+j-w}$ and exponent $0$ in $y_i y_j$, so $y_i y_j >_{\mathrm{degrevlex}} y_w y_{i+j-w}$;
+\item $y_w^q y_j$ ($r \le j \le w - 1$; empty if $r = w$) satisfies $q a_w + a_j = (q+1)m + qw + j = (q+2)m + (j - r) \in m + \Gamma$, so $y_w^q y_j \in (\overline{I}_\Gamma)^*$;
+\item $y_w^{q+1}$ satisfies $(q+1)a_w = (q+1)m + qw + w = (q+2)m + (w - r) \in m + \Gamma$ (as $0 \le w - r \le w - 2$), so $y_w^{q+1} \in (\overline{I}_\Gamma)^*$.
 \end{itemize}
-Thus $J_{w,r}(q) \subseteq \operatorname{in}_{\mathrm{deglex}}((\overline{I}_\Gamma)^*)$. The monomials outside $J_{w,r}(q)$ are
+Thus $J_{w,r}(q) \subseteq \operatorname{in}_{\mathrm{degrevlex}}((\overline{I}_\Gamma)^*)$. The monomials outside $J_{w,r}(q)$ are
 \[\{y_w^k : 0 \le k \le q-1\}\cdot\{1, y_1, \ldots, y_{w-1}\} \;\cup\; \{y_w^q\}\cdot\{1, y_1, \ldots, y_{r-1}\},\]
-which has cardinality $qw + r = m = \dim_\kk(Q/\operatorname{in}_{\mathrm{deglex}}((\overline{I}_\Gamma)^*))$. Therefore $J_{w,r}(q) = \operatorname{in}_{\mathrm{deglex}}((\overline{I}_\Gamma)^*)$. Finally, the $y_w$-exponents of the minimal generators of $J_{w,r}(q)$ lie in $\{0, q, q+1\}$, whose strict order $0 < q < q+1$ is invariant for all $q \ge 1$. Hence the map sending $y_w \mapsto y_w^q$ on $0, q$ and $y_w^2 \mapsto y_w^{q+1}$ induces a poset isomorphism between the LCM lattices of $J_{w,r}(1)$ and $J_{w,r}(q)$. By Gasharov, Peeva, and Welker~\cite[Theorem~3.3]{GPW1999}, $b_i^Q(Q/J_{w,r}(q)) = b_i^Q(Q/J_{w,r}(1))$ for all $i \ge 0$ and all $q \ge 1$.
+which has cardinality $qw + r = m = \dim_\kk(Q/\operatorname{in}_{\mathrm{degrevlex}}((\overline{I}_\Gamma)^*))$. Hence $J_{w,r}(q) = \operatorname{in}_{\mathrm{degrevlex}}((\overline{I}_\Gamma)^*)$. Finally, the $y_w$-exponents of all minimal generators of $J_{w,r}(q)$ lie in $\{0, q, q+1\}$. The order-preserving map $0 \mapsto 0$, $1 \mapsto q$, $2 \mapsto q+1$ preserves coordinatewise maxima, inducing a poset isomorphism between the LCM lattices of $J_{w,r}(1)$ and $J_{w,r}(q)$ for every $q \ge 1$. By Gasharov, Peeva, and Welker~\cite[Theorem~3.3]{GPW1999}, $b_i^Q(Q/J_{w,r}(q)) = b_i^Q(Q/J_{w,r}(1))$ for all $i \ge 0$ and all $q \ge 1$.
 \end{proof}
 
-\section{Proofs of Theorems~\ref{thm:e4} and~\ref{thm:e5}}
+\section{Proofs of Theorems~\ref{thm:e4} and~\ref{thm:e5}}\label{sec:e4e5}
+
+For any monomial quotient $Q/J$ in at most $4$ variables, we note a convenient characteristic-independent observation: in each multidegree, the Koszul differential is a submatrix of the signed boundary matrix of a simplex on at most $4$ vertices. Each such boundary matrix is totally unimodular (the first differential is an augmentation matrix, the second is a signed graph incidence matrix, the third on $4$ vertices is up to sign and complementary indexing the transpose of a graph incidence matrix, and the fourth has one column). Because total unimodularity passes to submatrices, every nonzero Smith invariant equals $1$, so all multigraded integral Koszul homology groups are torsion-free, and the Betti numbers $b_i^Q(Q/J)$ are independent of the field $\kk$ (including $\operatorname{char}(\kk) = 2$).
 
 \begin{proof}[Proof of Theorem~\ref{thm:e4}]
 Let $\Gamma$ be a $4$-generated numerical semigroup, so $n = 3$ and $w = w(\Gamma) \ge 3$.
 
-\emph{Case $w \ge 4$.} By Lemma~\ref{lem:reduction} and Theorem~\ref{thm:master}, we have $b_i(R_\Gamma) \le b_i(\gr_{\mm}(\overline{R}_\Gamma)) \le b_{i-1}^Q(L)$ for an Artinian lexsegment ideal $L \subseteq \mm_Q^2$ in $Q = \kk[x_1, x_2, x_3]$ with $\HS(Q/L, d) \le 1 + dw$. Setting $\alpha = M_1 = t_1 \ge 2$ and $\ell = M_2$, Theorem~\ref{thm:master}(a),(c),(d) gives
-\[\binom{\alpha + 2}{3} \le 1 + (\alpha - 1)w, \qquad (2\ell - 2w + \alpha)^2 \le \alpha\bigl((2w - 3)^2 + \alpha - 1\bigr),\]
-and $(b_0^Q(L), b_1^Q(L), b_2^Q(L)) = (1 + \alpha + \ell, \alpha + 2\ell, \ell)$. We must prove that for all $w \ge 4$ and all integers $\alpha \ge 2$, $\ell \ge 0$ satisfying these two inequalities,
+\emph{Case $w \ge 4$.} By Lemma~\ref{lem:reduction} and Theorem~\ref{thm:master}, $b_i(R_\Gamma) \le b_i(\gr_{\mm}(\overline{R}_\Gamma)) \le b_{i-1}^Q(L)$ for an Artinian lexsegment ideal $L \subseteq \mm_Q^2$ in $Q = \kk[x_1, x_2, x_3]$ with $\HS(Q/L, d) \le 1 + dw$. Setting $\alpha = M_1 \ge 2$ and $\ell = M_2$, Theorem~\ref{thm:master}(a),(c),(d) gives
+\[\binom{\alpha + 2}{3} \le 1 + (\alpha - 1)w, \qquad \ell \le E(\alpha, w),\]
+and $(b_0^Q(L), b_1^Q(L), b_2^Q(L)) = (1 + \alpha + \ell, \alpha + 2\ell, \ell)$. We show that
 \begin{equation}\label{eq:e4-strict}
-\alpha + 1 + \ell < \binom{w+1}{2}, \qquad \alpha + 2\ell < 2\binom{w+1}{3}, \qquad \ell < 3\binom{w+1}{4}.
+1 + \alpha + \ell < \binom{w+1}{2}, \qquad \alpha + 2\ell < 2\binom{w+1}{3}, \qquad \ell < 3\binom{w+1}{4}
 \end{equation}
-This exact integer statement is proved unconditionally in Lean~4.36.0 as \texttt{e4\_ellipse\_strict\_all\_w}:
+for all $w \ge 4$. Notice the exact identity $\alpha(\alpha+1)(\alpha+2) - 6 = (\alpha-1)(\alpha^2 + 4\alpha + 6)$, so the first constraint divides by $\alpha - 1 \ge 1$ to give $(\alpha+2)^2 + 2 \le 6w$, i.e., $\alpha \le \alpha_{\max} := \lfloor\sqrt{6w-2} - 2\rfloor \le w$.
+
 \begin{itemize}
-\item For $4 \le w \le 25$, the finite check \texttt{checkE4\_4\_to\_25} verifies without square roots that for every valid $\alpha \in [2, w]$, the ellipse radicand $\alpha((2w-3)^2 + \alpha - 1)$ is strictly smaller than $(2T_i + \alpha - 2w)^2$ for the corresponding target bound $T_i$ of each of the three inequalities in~\eqref{eq:e4-strict}.
-\item For $w \ge 26$ (\texttt{e4\_ellipse\_strict\_ge26}), the first constraint yields $(\alpha+1)^2 \le 6w + 4$ (\texttt{e4\_alpha\_sq\_bound}), which forces $2\alpha \le w$ for all $w \ge 26$ (\texttt{e4\_alpha\_le\_half\_w}). Then
+\item For $4 \le w \le 25$, by the monotonicity of $E(\cdot, w)$ (Theorem~\ref{thm:master}(c)), it suffices to check~\eqref{eq:e4-strict} at $\alpha = \alpha_{\max}$ and $\ell = \ell_{\max} := E(\alpha_{\max}, w)$. Table~\ref{tab:e4-cert} exhibits all $22$ rows explicitly; every componentwise slack is strictly positive (minimum slacks $1, 6, 9$). Equivalently, without square roots, defining target thresholds
+\[T_1 = \binom{w+1}{2} - 1 - \alpha, \qquad T_2 = \left\lceil\frac{2\binom{w+1}{3} - \alpha}{2}\right\rceil, \qquad T_3 = 3\binom{w+1}{4},\]
+every admissible pair $(w, \alpha)$ satisfies $2T_i + \alpha - 2w > 0$ and $\alpha((2w-3)^2 + \alpha - 1) < (2T_i + \alpha - 2w)^2$ for $i = 1, 2, 3$ (checked in Lean as \texttt{checkE4\_4\_to\_25}).
+\item For $w \ge 26$, the bound $(\alpha + 1)^2 \le (\alpha + 2)^2 + 2 \le 6w + 4$ implies $2\alpha \le w$, because $\bigl(\frac{w}{2} + 1\bigr)^2 - (6w + 4) = \frac{w^2 - 20w - 12}{4} > 0$ for all $w \ge 26$. Then
 \[\alpha\bigl((2w-3)^2 + \alpha - 1\bigr) \le 4\alpha w^2 \le 2w^3 < (w-4)^2 w^2 = (w^2 - 4w)^2\]
-(since $(w-4)^2 > 2w$ for all $w \ge 26$), so $2\ell - 2w + \alpha < w^2 - 4w$, i.e., $2\ell + \alpha < w^2 - 2w$. Since $2\binom{w+1}{2} = w^2 + w$, we get $\alpha + 1 + \ell < \binom{w+1}{2}$ immediately, and the remaining two inequalities follow from $\binom{w+1}{2} \le \binom{w+1}{3} \le \binom{w+1}{4}$ for $w \ge 26$.
+since $(w-4)^2 - 2w = (w-2)(w-8) > 0$ for $w \ge 26$. Hence $2\ell - 2w + \alpha < w^2 - 4w$, i.e., $2\ell + \alpha < w^2 - 2w$. Since $2\binom{w+1}{2} = w^2 + w$, we obtain $2(1 + \alpha + \ell) < w^2 - 2w + \alpha + 2 < w^2 + w$ (as $\alpha + 2 < 3w$). The remaining two inequalities follow from $\binom{w+1}{2} \le \binom{w+1}{3} \le \binom{w+1}{4}$ for $w \ge 26$.
 \end{itemize}
 Thus $b_i(R_\Gamma) \le b_i(\gr_{\mm}(\overline{R}_\Gamma)) < i\binom{w+1}{i+1}$ strictly for all $w \ge 4$ and all $i \in \{1, 2, 3\}$.
 
-\emph{Case $w = 3$.} Here $\Gamma = \langle m, m+1, m+2, m+3\rangle$ with $m \ge 4$. Write $m = 3q + r$ ($q \ge 1$, $r \in \{1, 2, 3\}$). By Proposition~\ref{prop:arith}(a), if $r = 1$ then $b_i(R_\Gamma) = b_i(\gr_{\mm}(\overline{R}_\Gamma)) = i\binom{4}{i+1}$ for all $i \in \{1, 2, 3\}$, giving $(6, 8, 3)$. If $r \in \{2, 3\}$, Proposition~\ref{prop:arith}(b) bounds $b_i(R_\Gamma) \le b_i(\gr_{\mm}(\overline{R}_\Gamma)) \le b_i^Q(Q/J_{3,r}(1))$. Exact $\ZZ$-Smith normal form computation in \texttt{scripts/verify\_zero\_float.py} shows that both $J_{3,2}(1)$ and $J_{3,3}(1)$ have torsion-free integral resolutions with Betti numbers $(5, 6, 2)$ and $(4, 5, 2)$, respectively, both strictly below $(6, 8, 3)$ over every field $\kk$.
+\emph{Case $w = 3$.} Here $\Gamma = \langle m, m+1, m+2, m+3\rangle$ with $m \ge 4$. Write $m = 3q + r$ ($q \ge 1$, $r \in \{1, 2, 3\}$). By Proposition~\ref{prop:arith}(a), if $r = 1$ then $b_i(R_\Gamma) = b_i(\gr_{\mm}(\overline{R}_\Gamma)) = i\binom{4}{i+1}$ for all $i \in \{1, 2, 3\}$, giving $(6, 8, 3)$. If $r \in \{2, 3\}$, Proposition~\ref{prop:arith}(b) bounds $b_i(R_\Gamma) \le b_i(\gr_{\mm}(\overline{R}_\Gamma)) \le b_i^Q(Q/J_{3,r}(1))$, where
+\[J_{3,2}(1) = (y_1^2, y_1 y_2, y_2^2, y_2 y_3, y_3^2), \qquad J_{3,3}(1) = (y_1^2, y_1 y_2, y_2^2, y_3^2).\]
+Both ideals have integral Koszul homology that is torsion-free (by total unimodularity above, and verified by $\ZZ$-Smith normal form in \texttt{scripts/verify\_zero\_float.py}), with positive quotient Betti vectors $(5, 6, 2)$ and $(4, 5, 2)$, respectively, both strictly below $(6, 8, 3)$ over every field $\kk$. (For $i \ge 4$, $b_i(R_\Gamma) = 0$ since $\pdim_P(R_\Gamma) = 3$.)
 \end{proof}
-
-\begin{proof}[Proof of Theorem~\ref{thm:e5}]
-Let $\Gamma$ be a $5$-generated numerical semigroup, so $n = 4$ and $w = w(\Gamma) \ge 4$. We split into four ranges of $w$.
-
-\emph{Range $w \ge 11$.} By Table~\ref{tab:thresholds} (Theorem~\ref{thm:fixede}), $W_{\mathrm{chain}}(5) = 10$ and $W_{\mathrm{cf}}(5) = 268$, with every integer $w \in [10, 268]$ verified exactly in \texttt{scripts/verify\_zero\_float.py} (and $w \in [11, 40]$ additionally kernel-checked in Lean as \texttt{checkE5\_11\_to\_40}). Thus $b_i(R_\Gamma) \le b_i(\gr_{\mm}(\overline{R}_\Gamma)) < i\binom{w+1}{i+1}$ strictly for all $w \ge 10$ and all $i \in \{1, 2, 3, 4\}$.
-
-\emph{Range $6 \le w \le 10$.} For an Artinian lexsegment ideal $L \subseteq \mm_Q^2$ in $Q = \kk[x_1, x_2, x_3, x_4]$ with $\HS(Q/L, d) \le 1 + dw$, put $a_1 = M_1$, $M_2 = \sum_{u \in \mathcal{O}_1} t_u$, and $\ell = M_3$. By Theorem~\ref{thm:master}(a), $\binom{a_1+3}{4} \le 1 + (a_1-1)w$, and the non-increasing sequence $t_0 \ge t_1 \ge \cdots \ge t_{a_1-1} \ge 1$ satisfies $\sum_{s=0}^{a_1-1} \binom{t_s+2}{3} \le 1 + (t_0 - 1)w$ (with $\binom{t_0+2}{3} \le 1 + (t_0-1)w$). For each $w \in \{6, 7, 8, 9, 10\}$ and each admissible $a_1$, exact exhaustive integer depth-first search in \texttt{scripts/verify\_zero\_float.py} determines the maximum possible $M_2$ and checks via the Master Ellipse~\eqref{eq:ellipse} that $(1+a_1+M_2+\ell, a_1+2M_2+3\ell, M_2+3\ell, \ell)$ is strictly below $(i\binom{w+1}{i+1})_{i=1}^4$:
-\begin{align*}
-w = 6:&\quad (20, 49, 43, 13) < (21, 70, 105, 84) & &(a_1 = 2,\ \max M_2 = 4),\\
-w = 7:&\quad (27, 66, 57, 17) < (28, 112, 210, 224) & &(a_1 = 3,\ \max M_2 = 6),\\
-w = 8:&\quad (33, 83, 73, 22) < (36, 168, 378, 504) & &(a_1 = 3,\ \max M_2 = 7),\\
-w = 9:&\quad (38, 97, 86, 26) < (45, 240, 630, 1008) & &(a_1 = 3,\ \max M_2 = 8),\\
-w = 10:&\quad (42, 109, 98, 30) < (55, 330, 990, 1848) & &(a_1 = 3,\ \max M_2 = 8).
-\end{align*}
-The exact ellipse inequalities for these $(w, a_1, \max M_2)$ triples are also kernel-checked in Lean as \texttt{checkE5\_6\_to\_10}.
-
-\emph{Range $w = 5$.} Here $\Gamma = \langle m, m+s_1, m+s_2, m+s_3, m+5\rangle$ with $S_{\mathrm{off}} = \{s_1, s_2, s_3, 5\}$ one of the $\binom{4}{3} = 4$ subsets
-\[\{1,2,3,5\}, \quad \{1,2,4,5\}, \quad \{1,3,4,5\}, \quad \{2,3,4,5\}.\]
-Write $m = 5q + r$ with $r \in \{1, 2, 3, 4, 5\}$ and $q \ge 0$ (subject to $m \ge 6$, since $e = 5$ implies $m \ge 5$, and $m = 5$ is impossible because $s_4 = 5$ yields $m + 5 = 2m$, violating minimal generation). The target bound is $(15, 40, 45, 24)$.
-
-For each of the $4 \times 5 = 20$ classes $(S_{\mathrm{off}}, r)$ and all $q \ge 3$, the file \texttt{data/e5\_w5\_certs.json} specifies an explicit monomial ideal template $J_{S_{\mathrm{off}}, r}(q) \subseteq Q = \kk[y_1, y_2, y_3, y_4]$ whose minimal generators have the affine form $(c_1, c_2, c_3, c_0 + c_q q)$ with $c_q \in \{0, 1\}$, together with an explicit symbolic witness for every generator. The script \texttt{scripts/verify\_zero\_float.py} verifies exactly (with zero floats) for all $20$ classes:
-\begin{enumerate}
-\item Every generator $y^g$ has either an integer-linear witness $g \cdot a = c_0(q)\,m + c(q)\cdot a$ with $c_0(q) \ge 1$ and $c(q) \ge 0$ for all $q \ge 3$ (so $y^g \in (\overline{I}_\Gamma)^*$), or an exact equal-degree witness $g \cdot a = c(q)\cdot a$ with $c(q) \ge 0$, $\sum c_k(q) = \sum g_k$, and $y^g >_{\mathrm{deglex}} y^{c(q)}$ (with $y_1 > y_2 > y_3 > y_4$) for all $q \ge 3$ (so $y^g \in \operatorname{in}_{\mathrm{deglex}}((\overline{I}_\Gamma)^*)$). Since both sides are polynomials in $q$ of degree at most $2$, verifying the exact integer identities at $q = 3, 4, 5$ proves them identically for all $q \ge 3$. Hence $J_{S_{\mathrm{off}}, r}(q) \subseteq \operatorname{in}_{\mathrm{deglex}}((\overline{I}_\Gamma)^*)$.
-\item Every generator with $c_q = 0$ satisfies $0 \le c_0 \le 1$, and every generator with $c_q = 1$ satisfies $c_0 \ge -1$. For all $q \ge 3$, we have $c_0 + q \ge 2 > 1$ (see Lean declaration \texttt{e5\_w5\_\allowbreak exponent\_\allowbreak order\_\allowbreak invariant}). Consequently, in the staircase colength sum
-\[\sum_{a_1, a_2, a_3} \min\{c_0 + c_q q : (c_1, c_2, c_3) \le (a_1, a_2, a_3)\},\]
-the minimizing subset of generators is independent of $q$ for all $q \ge 3$, so the colength is an affine-linear function of $q$. Checking that it equals $15+r, 20+r, 25+r$ at $q = 3, 4, 5$ proves $\ell(Q/J_{S_{\mathrm{off}}, r}(q)) = 5q + r = m$ identically for all $q \ge 3$. Together with (1), this forces $J_{S_{\mathrm{off}}, r}(q) = \operatorname{in}_{\mathrm{deglex}}((\overline{I}_\Gamma)^*)$ for all $q \ge 3$.
-\item Because every $y_4$-exponent belongs to $\{0, 1, q-1, q, q+1, q+2\}$ with invariant strict ordering $0 < 1 < q-1 < q < q+1 < q+2$ for all $q \ge 3$, the LCM lattice of $J_{S_{\mathrm{off}}, r}(q)$ is isomorphic to that of $J_{S_{\mathrm{off}}, r}(3)$ for every $q \ge 3$. By~\cite[Theorem~3.3]{GPW1999}, $b_i^Q(Q/J_{S_{\mathrm{off}}, r}(q)) = b_i^Q(Q/J_{S_{\mathrm{off}}, r}(3))$ for all $q \ge 3$ and all $i$.
-\item Exact Koszul homology over $\ZZ$ via Smith normal form confirms that every $J_{S_{\mathrm{off}}, r}(3)$ is $\ZZ$-torsion-free, so by the Universal Coefficient Theorem its Betti numbers (Table~\ref{tab:e5w5}) hold over every field $\kk$ of arbitrary characteristic, with componentwise maximum $(11, 24, 20, 6) < (15, 40, 45, 24)$.
-\end{enumerate}
-For the finitely many remaining multiplicities $6 \le m \le 15$ ($m = 6$, $q = 1$ with $m \ge 7$, and $q = 2$ with $11 \le m \le 15$), exact $\ZZ$-Smith normal form computation on $\operatorname{in}_{\mathrm{deglex}}((\overline{I}_\Gamma)^*)$ confirms that all $40$ semigroups are torsion-free and strictly below $(15, 40, 45, 24)$.
-
-\emph{Range $w = 4$.} Here $\Gamma = \langle m, m+1, m+2, m+3, m+4\rangle$ with $m \ge 5$. Write $m = 4q + r$ ($q \ge 1$, $r \in \{1, 2, 3, 4\}$). By Proposition~\ref{prop:arith}(a), if $r = 1$ then $b_i(R_\Gamma) = b_i(\gr_{\mm}(\overline{R}_\Gamma)) = i\binom{5}{i+1}$ for all $i \in \{1, 2, 3, 4\}$, giving $(10, 20, 15, 4)$. If $r \in \{2, 3, 4\}$, Proposition~\ref{prop:arith}(b) bounds $b_i(R_\Gamma) \le b_i(\gr_{\mm}(\overline{R}_\Gamma)) \le b_i^Q(Q/J_{4,r}(1))$. Exact $\ZZ$-Smith normal form computation in \texttt{scripts/verify\_zero\_float.py} gives the torsion-free integral Betti numbers $(9, 17, 12, 3)$, $(8, 15, 11, 3)$, and $(7, 14, 11, 3)$ for $r = 2, 3, 4$, respectively, all strictly below $(10, 20, 15, 4)$ over every field $\kk$.
-\end{proof}
-
-\begin{table}[ht]
-\centering
-\caption{Exact $\ZZ$-torsion-free Betti numbers $(b_1, b_2, b_3, b_4)$ of $Q/J_{S_{\mathrm{off}}, r}(q)$ for all $20$ classes of $e = 5, w = 5$ and all $q \ge 3$ ($m = 5q + r$). Every entry is strictly below $(15, 40, 45, 24)$.}
-\label{tab:e5w5}
-\begin{tabular}{@{}lrrr@{}}
-\toprule
-$S_{\mathrm{off}}$ & $r$ & $\mu$ & $(b_1, b_2, b_3, b_4)$ \\
-\midrule
-$\{1,2,3,5\}$ & 1 & 9 & $(9, 17, 12, 3)$ \\
-$\{1,2,3,5\}$ & 2 & 8 & $(8, 15, 11, 3)$ \\
-$\{1,2,3,5\}$ & 3 & 7 & $(7, 13, 10, 3)$ \\
-$\{1,2,3,5\}$ & 4 & 7 & $(7, 15, 13, 4)$ \\
-$\{1,2,3,5\}$ & 5 & 6 & $(6, 11, 8, 2)$ \\
-\midrule
-$\{1,2,4,5\}$ & 1 & 11 & $(11, 24, 20, 6)$ \\
-$\{1,2,4,5\}$ & 2 & 10 & $(10, 21, 17, 5)$ \\
-$\{1,2,4,5\}$ & 3 & 9 & $(9, 19, 16, 5)$ \\
-$\{1,2,4,5\}$ & 4 & 8 & $(8, 16, 13, 4)$ \\
-$\{1,2,4,5\}$ & 5 & 8 & $(8, 18, 16, 5)$ \\
-\midrule
-$\{1,3,4,5\}$ & 1 & 11 & $(11, 24, 20, 6)$ \\
-$\{1,3,4,5\}$ & 2 & 10 & $(10, 21, 17, 5)$ \\
-$\{1,3,4,5\}$ & 3 & 9 & $(9, 17, 12, 3)$ \\
-$\{1,3,4,5\}$ & 4 & 8 & $(8, 16, 13, 4)$ \\
-$\{1,3,4,5\}$ & 5 & 8 & $(8, 18, 16, 5)$ \\
-\midrule
-$\{2,3,4,5\}$ & 1 & 9 & $(9, 18, 14, 4)$ \\
-$\{2,3,4,5\}$ & 2 & 8 & $(8, 14, 9, 2)$ \\
-$\{2,3,4,5\}$ & 3 & 8 & $(8, 16, 13, 4)$ \\
-$\{2,3,4,5\}$ & 4 & 9 & $(9, 18, 14, 4)$ \\
-$\{2,3,4,5\}$ & 5 & 6 & $(6, 11, 8, 2)$ \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\appendix
-
-\section{Verification Architecture and Exact Domains}\label{app:verify}
-
-We separate four distinct verification layers explicitly:
-\begin{enumerate}
-\item \textbf{Analytical proofs (Sections 2 to 5):} Lemma~\ref{lem:reduction}, Theorem~\ref{thm:master}, the asymptotic inequality in Theorem~\ref{thm:uniform} for $w \ge 16$, monotonicity of $\rho_i(w)$ in Theorem~\ref{thm:fixede} for $w \ge 15$, Proposition~\ref{prop:arith} (equality for $r = 1$ and LCM-lattice reduction to $J_{w,r}(1)$ for $2 \le r \le w$), and the $q \ge 3$ LCM-lattice invariance reduction in Theorem~\ref{thm:e5}.
-\item \textbf{Exact integer and rational computation (\texttt{scripts/verify\_zero\_float.py}):} Passes an AST audit verifying zero float literals, zero \texttt{float()} calls, and zero calls to transcendental \texttt{math} functions. Its exact verification domains are listed in Section~\ref{app:domains}.
-\item \textbf{High-precision numerical cross-check (\texttt{scripts/hp\_check.py}):} Uses $50$-digit \texttt{mpmath} arithmetic solely as an independent numerical sanity check of $\zeta(2)$, the display values in Table~\ref{tab:thresholds}, and the logarithmic margins of Theorem~\ref{thm:uniform} (minimum gap $2.551758689$ at $w = 5$; at $w = 10000$, $\ln$ is $51.581186$ versus $296.7886$). It is not used as a proof step.
-\item \textbf{Lean 4.36.0 formalization (\texttt{lean/}):} Pure-\texttt{Init} library compiled with \texttt{warningAsError = true}, $25$ audited declarations in \texttt{lean/AuditAxioms.lean} (Table~\ref{tab:lean}), and re-checked with \texttt{leanchecker} in fresh mode. Every audited declaration depends only on a subset of $\{\mathrm{propext},\allowbreak\mathrm{Classical.choice},\allowbreak\mathrm{Quot.sound}\}$.
-\end{enumerate}
-
-\subsection{Exact Domains of \texttt{scripts/verify\_zero\_float.py}}\label{app:domains}
-
-\begin{itemize}
-\item \textbf{Theorem~\ref{thm:uniform} base cases:} Exact integer rational verification of $\prod_{j=2}^w (j!\,w)^{1/(j-1)^2} < (813/100)^{\lfloor 10\sqrt{2w}\rfloor/10} < (3\ee)^{\sqrt{2w}}$ for all integers $3 \le w \le 16$, using ceiling $s$-th roots with denominator $Q = 10^{12}$.
-\item \textbf{Theorem~\ref{thm:fixede} thresholds:} For each $e \in \{4, 5, 6, 7, 8, 9, 10\}$, exact binary search finds $W_{\mathrm{cf}}(e)$ using ceiling $s$-th roots with denominator $Q = 10^8$, and exact exhaustive scan verifies the inductive chain across every integer $w$ in $[e-1, W_{\mathrm{cf}}(e)]$, establishing $W_{\mathrm{chain}}(e)$ exactly as in Table~\ref{tab:thresholds}.
-\item \textbf{Theorem~\ref{thm:e4} cross-check:} Exact ellipse check across $4 \le w \le 200$ for all admissible $\alpha \in [2, \alpha_{\max}(2, w)]$ (complementing the unconditional Lean proof for all $w \ge 4$).
-\item \textbf{Theorem~\ref{thm:e5}, $6 \le w \le 10$:} Exact exhaustive DFS over all admissible $a_1 \ge 1$ and all non-increasing integer sequences $t_0 \ge \cdots \ge t_{a_1-1} \ge 1$ satisfying $\sum_{s=0}^{a_1-1} \binom{t_s+2}{3} \le 1 + (t_0-1)w$, verifying strict inequality via the Master Ellipse for all four Betti numbers.
-\item \textbf{Theorem~\ref{thm:e5}, $w = 5$:} Exact symbolic-in-$q$ witness verification (degree $\le 2$ polynomial identities checked at $q = 3, 4, 5$; strict equal degree for all non-$m+\Gamma$ witnesses; linear nonnegativity and \texttt{deglex} tie-break for all $q \ge 3$), exponent-order invariance $0 \le c_0 \le 1$ ($c_q = 0$) and $c_0 \ge -1$ ($c_q = 1$), exact affine-linear colength $5q+r$ checked at $q = 3, 4, 5$, and exact $\ZZ$-Smith normal form Koszul homology for all $20$ templates at $q = 3$ (plus non-template checks at $q = 1, 2$ for $m \ge 7$ and $m = 6$).
-\item \textbf{Proposition~\ref{prop:arith} finite data:} Exact $\ZZ$-Smith normal form Koszul homology for $J_{w,r}(1)$ with $(w, r) \in \{3\}\times\{1,2,3\} \cup \{4\}\times\{1,2,3,4\}$, confirming torsion-free integral Betti numbers $(6,8,3)$, $(5,6,2)$, $(4,5,2)$ for $w = 3$ and $(10,20,15,4)$, $(9,17,12,3)$, $(8,15,11,3)$, $(7,14,11,3)$ for $w = 4$; plus exact $\QQ$-Ap\'ery Koszul homology checks for $e = 4, w = 3$ ($4 \le m \le 16$) and $e = 5, w = 4$ ($5 \le m \le 15$).
-\item \textbf{Counterexamples (Section~\ref{app:cex}):} Exact minimality, Artinianness, lexsegment property, Hilbert and Samuel bound $\HS(S/L, d) \le 1 + dw$, and exact $\ZZ$-Smith normal form torsion-free Betti numbers.
-\end{itemize}
-
-\subsection{Explicit Lexsegment Counterexamples}\label{app:cex}
-
-For $n = 3, w = 3$, the $7$-generated Artinian lexsegment ideal is
-\[L_{3,3} = (x_1^2, x_1 x_2, x_1 x_3, x_2^3, x_2^2 x_3, x_2 x_3^2, x_3^3),\]
-with $\HS(S/L_{3,3}, d) = (1, 4, 7, 7, 7, \ldots)$ and $\ZZ$-torsion-free Betti numbers $(b_0, b_1, b_2) = (7, 10, 4)$, exceeding $(6, 8, 3)$.
-
-For $n = 4, w = 5$, the $16$-generated Artinian lexsegment ideal is generated by the exponent vectors
-\begin{gather*}
-(2,0,0,0),\ (1,1,0,0),\ (1,0,1,0),\ (1,0,0,1),\ (0,3,0,0),\ (0,2,1,0),\ (0,2,0,1),\ (0,1,2,0),\\
-(0,1,1,1),\ (0,1,0,3),\ (0,0,5,0),\ (0,0,4,2),\ (0,0,3,4),\ (0,0,2,6),\ (0,0,1,8),\ (0,0,0,10),
-\end{gather*}
-with $\HS(S/L_{4,5}, d) = (1, 5, 11, 16, 21, 26, 30, 33, 35, 36, 36, 36, \ldots)$ and $\ZZ$-torsion-free Betti numbers $(b_0, b_1, b_2, b_3) = (16, 37, 31, 9)$, exceeding $(15, 40, 45, 24)$ at $b_0 = 16 > 15$.
-
-\subsection{Audited Lean 4.36.0 Declarations}
-
-Table~\ref{tab:lean} lists verbatim all $25$ declarations audited in \texttt{lean/AuditAxioms.lean} together with the exact axiom sets printed by Lean~4.36.0. (The label \emph{none} means Lean reported ``does not depend on any axioms''.)
 
 \begin{table}[ht]
 \centering
 \footnotesize
-\caption{Verbatim list of all $25$ declarations audited in \texttt{lean/AuditAxioms.lean} (Pure-\texttt{Init} Lean~4.36.0, \texttt{warningAsError = true}).}
-\label{tab:lean}
-\begin{tabular}{@{}lll@{}}
+\caption{Complete finite certificate for Theorem~\ref{thm:e4}, $4 \le w \le 25$. Here $\alpha_{\max} = T_3(w)$, $\ell_{\max} = E(\alpha_{\max}, w)$, EK vector $= (1+\alpha_{\max}+\ell_{\max}, \alpha_{\max}+2\ell_{\max}, \ell_{\max})$, and Target $= \bigl(\binom{w+1}{2}, 2\binom{w+1}{3}, 3\binom{w+1}{4}\bigr)$.}
+\label{tab:e4-cert}
+\begin{tabular}{@{}rrrrrr@{}}
 \toprule
-Declaration (\texttt{HerzogStamate.*}) & Scope & Axioms reported \\
+$w$ & $\alpha_{\max}$ & $\ell_{\max}$ & EK vector & Target & Slack \\
 \midrule
-\texttt{hockey\_stick} & Hockey-stick identity & \texttt{propext, Quot.sound} \\
-\texttt{sum\_binom\_one\_to\_pred\_le} & $\sum_{k=1}^{n-1}\binom{k}{j}\le\binom{n}{j+1}$ & \texttt{propext, Quot.sound} \\
-\texttt{iterated\_hyperplane\_bound} & Thm.~\ref{thm:master}(d) collapse & \texttt{propext, Quot.sound} \\
-\texttt{discrete\_cauchy\_schwarz} & Discrete Cauchy and Schwarz & \texttt{propext, Classical.choice, Quot.sound} \\
-\texttt{master\_ellipse\_int} & Eq.~\eqref{eq:ellipse} over $\ZZ$ & \texttt{propext, Quot.sound} \\
-\texttt{master\_ellipse\_from\_list} & Eq.~\eqref{eq:ellipse} from list & \texttt{propext, Classical.choice, Quot.sound} \\
-\texttt{pow\_le\_risingFact} & $t^r \le r!\binom{t+r-1}{r}$ & none \\
-\texttt{t1\_pow\_le\_fact\_mul\_w} & $t_1^{r-1} \le r!\,w$ & \texttt{propext, Quot.sound} \\
-\texttt{holder\_exponent\_telescope} & Telescoping exponent & \texttt{propext, Quot.sound} \\
-\texttt{holder\_recurrence\_exact} & Eq.~\eqref{eq:holder-step} recurrence & \texttt{propext} \\
-\texttt{scaledHarmonicSq\_le} & Scaled $H_m^{(2)}$ bound & \texttt{propext, Quot.sound} \\
-\texttt{harmonic\_sq\_lt\_two} & $H_{n-1}^{(2)} < 2$ for all $n$ & \texttt{propext, Classical.choice, Quot.sound} \\
-\texttt{e4\_alpha\_sq\_bound} & $(\alpha+1)^2 \le 6w + 4$ & \texttt{propext, Quot.sound} \\
-\texttt{e4\_alpha\_le\_half\_w} & $2\alpha \le w$ for $w \ge 26$ & \texttt{propext, Quot.sound} \\
-\texttt{checkE4\_4\_to\_25} & $e=4$, $4 \le w \le 25$ & none \\
-\texttt{ell\_lt\_of\_rad\_lt\_sq} & Radicand comparison & \texttt{propext, Quot.sound} \\
-\texttt{e4\_ellipse\_strict\_ge26} & $e=4$, all $w \ge 26$ & \texttt{propext, Quot.sound} \\
-\texttt{e4\_ellipse\_strict\_all\_w} & $e=4$, all $w \ge 4$ & \texttt{propext, Quot.sound} \\
-\texttt{e4\_w3\_counterexample} & $L_{3,3}$ arithmetic check & none \\
-\texttt{e5\_w5\_lex\_counterexample} & $L_{4,5}$ arithmetic check & none \\
-\texttt{arith\_equality\_targets} & Targets for $e=4,5$ & none \\
-\texttt{e5\_w5\_exponent\_order\_invariant} & $0<1<q{-}1<q<q{+}1<q{+}2$ & \texttt{propext, Classical.choice, Quot.sound} \\
-\texttt{succ\_mul\_binom\_succ} & Binomial absorption & \texttt{propext, Quot.sound} \\
-\texttt{checkE5\_11\_to\_40} & $e=5$, $11 \le w \le 40$ & none \\
-\texttt{checkE5\_6\_to\_10} & $e=5$, $6 \le w \le 10$ & none \\
+4 & 2 & 6 & $(9,14,6)$ & $(10,20,15)$ & $(1,6,9)$ \\
+5 & 3 & 9 & $(13,21,9)$ & $(15,40,45)$ & $(2,19,36)$ \\
+6 & 3 & 12 & $(16,27,12)$ & $(21,70,105)$ & $(5,43,93)$ \\
+7 & 4 & 16 & $(21,36,16)$ & $(28,112,210)$ & $(7,76,194)$ \\
+8 & 4 & 19 & $(24,42,19)$ & $(36,168,378)$ & $(12,126,359)$ \\
+9 & 5 & 23 & $(29,51,23)$ & $(45,240,630)$ & $(16,189,607)$ \\
+10 & 5 & 26 & $(32,57,26)$ & $(55,330,990)$ & $(23,273,964)$ \\
+11 & 6 & 31 & $(38,68,31)$ & $(66,440,1485)$ & $(28,372,1454)$ \\
+12 & 6 & 34 & $(41,74,34)$ & $(78,572,2145)$ & $(37,498,2111)$ \\
+13 & 6 & 38 & $(45,82,38)$ & $(91,728,3003)$ & $(46,646,2965)$ \\
+14 & 7 & 43 & $(51,93,43)$ & $(105,910,4095)$ & $(54,817,4052)$ \\
+15 & 7 & 47 & $(55,101,47)$ & $(120,1120,5460)$ & $(65,1019,5413)$ \\
+16 & 7 & 51 & $(59,109,51)$ & $(136,1360,7140)$ & $(77,1251,7089)$ \\
+17 & 8 & 57 & $(66,122,57)$ & $(153,1632,9180)$ & $(87,1510,9123)$ \\
+18 & 8 & 60 & $(69,128,60)$ & $(171,1938,11628)$ & $(102,1810,11568)$ \\
+19 & 8 & 64 & $(73,136,64)$ & $(190,2280,14535)$ & $(117,2144,14471)$ \\
+20 & 8 & 68 & $(77,144,68)$ & $(210,2660,17955)$ & $(133,2516,17887)$ \\
+21 & 9 & 75 & $(85,159,75)$ & $(231,3080,21945)$ & $(146,2921,21870)$ \\
+22 & 9 & 79 & $(89,167,79)$ & $(253,3542,26565)$ & $(164,3375,26486)$ \\
+23 & 9 & 83 & $(93,175,83)$ & $(276,4048,31878)$ & $(183,3873,31795)$ \\
+24 & 9 & 87 & $(97,183,87)$ & $(300,4600,37950)$ & $(203,4417,37863)$ \\
+25 & 10 & 94 & $(105,198,94)$ & $(325,5200,44850)$ & $(220,5002,44756)$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{thebibliography}{9}
+\begin{proof}[Proof of Theorem~\ref{thm:e5}]
+Let $\Gamma$ be a $5$-generated numerical semigroup, so $n = 4$ and $w = w(\Gamma) \ge 4$. Note first that for any $n = 4$ Artinian lexsegment ideal $L$, Theorem~\ref{thm:master}(d) gives
+\[(b_0^Q(L), b_1^Q(L), b_2^Q(L), b_3^Q(L)) = (1 + M_1 + M_2 + M_3,\ M_1 + 2M_2 + 3M_3,\ M_2 + 3M_3,\ M_3),\]
+so $b_1^Q(L) \le 3 b_0^Q(L)$, $b_2^Q(L) \le 3 b_0^Q(L)$, and $b_3^Q(L) \le b_0^Q(L)$. For every $w \ge 6$, elementary comparison gives
+\[3\binom{w+1}{2} < 2\binom{w+1}{3}, \qquad 3\binom{w+1}{2} < 3\binom{w+1}{4}, \qquad \binom{w+1}{2} < 4\binom{w+1}{5}\]
+(reducing respectively to $w - 1 > \frac{9}{2}$, $(w-1)(w-2) > 12$, and $(w-1)(w-2)(w-3) > 15$, all valid for $w \ge 6$). Hence for $w \ge 6$, verifying $b_0^Q(L) < \binom{w+1}{2}$ automatically establishes all four strict inequalities $b_i(R_\Gamma) \le b_i(\gr_{\mm}(\overline{R}_\Gamma)) < i\binom{w+1}{i+1}$.
+
+\emph{Range $w \ge 40$ (purely analytical tail).} By Theorem~\ref{thm:master}(b) with $n = 4$, we have $M_1 \le (24w)^{1/3}$ and $M_2 \le (6w)^{1/2}(24w)^{2/9} < (6w)^{1/2}(24w)^{1/3}$. For all $w \ge 40$, we have $24w \le w^3/64$ (since $w^2 \ge 1600 > 1536 = 24 \cdot 64$), so $M_1 \le w/4$, and $(24w)^2(6w)^3 = 124416 w^5 \le 4096 w^6$ (since $w \ge 40 > 31 > 124416/4096$), so $M_2 \le 4w$. Applying~\eqref{eq:E-def} together with $\sqrt{M((2w-3)^2 + M - 1)} \le \sqrt{4Mw^2 + M^2} \le 2w\sqrt{M} + M$, we obtain
+\[M_3 \le \frac{2w - M_2 + 2w\sqrt{M_2} + M_2}{2} = w + w\sqrt{M_2} \le w + 2w^{3/2}.\]
+Hence $b_0^Q(L) \le 1 + M_1 + M_2 + M_3 \le 1 + \frac{21}{4}w + 2w^{3/2}$. The inequality $1 + \frac{21}{4}w + 2w^{3/2} < \frac{w(w+1)}{2}$ is equivalent (for $2w^2 - 19w - 4 > 0$) to $16w^3 < (2w^2 - 19w - 4)^2$. At $w = 40$, $2w^2 - 19w - 4 = 2436 > 0$ and $16 \cdot 40^3 = 1024000 < 5934096 = 2436^2$; for $w \ge 40$, $(2w^2 - 19w - 4)/w^{3/2} = 2w^{1/2} - 19w^{-1/2} - 4w^{-3/2}$ has positive derivative $w^{-1/2} + \frac{19}{2}w^{-3/2} + 6w^{-5/2} > 0$. Therefore $b_0^Q(L) < \binom{w+1}{2}$ holds for all $w \ge 40$.
+
+\emph{Range $10 \le w \le 39$.} Using the capped inductive chain $(U_1, U_2, U_3)$ from the proof of Theorem~\ref{thm:fixede} with $n = 4$, Table~\ref{tab:e5-chain} verifies $1 + U_1 + U_2 + U_3 < \binom{w+1}{2}$ explicitly for every integer $10 \le w \le 39$ (also kernel-checked in Lean for $11 \le w \le 40$ as \texttt{checkE5\_11\_to\_40}). By the remark above, all four Betti bounds hold strictly for $10 \le w \le 39$.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\caption{Complete inductive-chain certificate for Theorem~\ref{thm:e5}, $10 \le w \le 39$ ($U_1 = T_4(w)$, $U_2 = \min(U_1 T_3(w), \lfloor(U_1^2 \cdot 6(1+(T_3(w)-1)w))^{1/3}\rfloor)$, $U_3 = E(U_2, w)$, $b_1^{\mathrm{ub}} = 1 + U_1 + U_2 + U_3$).}
+\label{tab:e5-chain}
+\begin{tabular}{@{}rrrrrrr@{\qquad}rrrrrrr@{}}
+\toprule
+$w$ & $U_1$ & $T_3$ & $U_2$ & $U_3$ & $b_1^{\mathrm{ub}}$ & $\binom{w+1}{2}$ & $w$ & $U_1$ & $T_3$ & $U_2$ & $U_3$ & $b_1^{\mathrm{ub}}$ & $\binom{w+1}{2}$ \\
+\midrule
+10 & 3 & 5 & 13 & 34 & 51 & 55 & 25 & 6 & 10 & 36 & 149 & 192 & 325 \\
+11 & 3 & 6 & 14 & 40 & 58 & 66 & 26 & 6 & 10 & 37 & 157 & 201 & 351 \\
+12 & 4 & 6 & 18 & 48 & 71 & 78 & 27 & 6 & 10 & 37 & 164 & 208 & 378 \\
+13 & 4 & 6 & 18 & 53 & 76 & 91 & 28 & 6 & 10 & 37 & 171 & 215 & 406 \\
+14 & 4 & 7 & 20 & 60 & 85 & 105 & 29 & 6 & 11 & 39 & 182 & 228 & 435 \\
+15 & 4 & 7 & 20 & 66 & 91 & 120 & 30 & 6 & 11 & 40 & 191 & 238 & 465 \\
+16 & 4 & 7 & 21 & 72 & 98 & 136 & 31 & 6 & 11 & 40 & 198 & 245 & 496 \\
+17 & 4 & 8 & 22 & 79 & 106 & 153 & 32 & 6 & 11 & 41 & 207 & 255 & 528 \\
+18 & 5 & 8 & 26 & 90 & 122 & 171 & 33 & 6 & 12 & 42 & 217 & 266 & 561 \\
+19 & 5 & 8 & 27 & 97 & 130 & 190 & 34 & 6 & 12 & 43 & 226 & 276 & 595 \\
+20 & 5 & 8 & 27 & 103 & 136 & 210 & 35 & 7 & 12 & 48 & 244 & 300 & 630 \\
+21 & 5 & 9 & 29 & 112 & 147 & 231 & 36 & 7 & 12 & 48 & 252 & 308 & 666 \\
+22 & 5 & 9 & 29 & 118 & 153 & 253 & 37 & 7 & 12 & 49 & 262 & 319 & 703 \\
+23 & 5 & 9 & 30 & 126 & 162 & 276 & 38 & 7 & 13 & 51 & 274 & 333 & 741 \\
+24 & 5 & 9 & 30 & 133 & 169 & 300 & 39 & 7 & 13 & 51 & 282 & 341 & 780 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Range $6 \le w \le 9$.} For an Artinian lexsegment ideal $L \subseteq \mm_Q^2$ in $Q = \kk[x_1, x_2, x_3, x_4]$ with $\HS(Q/L, d) \le 1 + dw$, put $\alpha = M_1$, $M_2 = \sum_{s=0}^{\alpha-1} t_{x_1^s}^{(2)}$, and $\ell = M_3$. By Theorem~\ref{thm:master}(a), $\alpha \ge 2$ satisfies $\binom{\alpha+3}{4} \le 1 + (\alpha-1)w$, and the non-increasing integer sequence $t_0 \ge t_1 \ge \cdots \ge t_{\alpha-1} \ge 1$ (where $t_s := t_{x_1^s}^{(2)}$) satisfies the relaxed constraint $\sum_{s=0}^{\alpha-1} \binom{t_s+2}{3} \le 1 + (t_0 - 1)w$ (note that strong stability actually forces the stricter condition $t_s \ge t_{s+1} + 1$, so the non-increasing sequence bound is a valid relaxation). By monotonicity of $E(\cdot, w)$, taking the maximum $M_2$ over all admissible $\alpha$ and all non-increasing relaxed sequences bounds $\ell \le E(M_2, w)$. Table~\ref{tab:e5-small} exhibits the complete result for $6 \le w \le 9$ (confirmed by exact exhaustive integer DFS in \texttt{scripts/verify\_zero\_float.py}): all four Betti bounds hold strictly.
+
+\begin{table}[ht]
+\centering
+\caption{Relaxed maximum $M_2$ and resulting Eliahou and Kervaire upper bounds for Theorem~\ref{thm:e5}, $6 \le w \le 9$ (with $w = 10$ included for reference).}
+\label{tab:e5-small}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$w$ & $\alpha$ & Max relaxed $M_2$ & $\ell_{\max}$ & EK upper vector & Target vector & Slack \\
+\midrule
+6 & 2 & 4 & 13 & $(20, 49, 43, 13)$ & $(21, 70, 105, 84)$ & $(1, 21, 62, 71)$ \\
+7 & 3 & 6 & 17 & $(27, 66, 57, 17)$ & $(28, 112, 210, 224)$ & $(1, 46, 153, 207)$ \\
+8 & 3 & 7 & 22 & $(33, 83, 73, 22)$ & $(36, 168, 378, 504)$ & $(3, 85, 305, 482)$ \\
+9 & 3 & 8 & 26 & $(38, 97, 86, 26)$ & $(45, 240, 630, 1008)$ & $(7, 143, 544, 982)$ \\
+10 & 3 & 8 & 30 & $(42, 109, 98, 30)$ & $(55, 330, 990, 1848)$ & $(13, 221, 892, 1818)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Range $w = 5$ (self-contained $\mathrm{degrevlex}$ proof for all $m \ge 6$).} Here $\Gamma = \langle m, m+s_1, m+s_2, m+s_3, m+5\rangle$ with $m \ge 6$ (since $e = 5$ implies $m \ge 5$, and $m = 5$ gives $m + 5 = 2m$, violating minimality). Write $Q = \kk[a, b, c, z] = S[z]$ with $S = \kk[a, b, c]$, ordered by $\mathrm{degrevlex}$ with $a > b > c > z$, and put $J = \operatorname{in}_{\mathrm{degrevlex}}((\overline{I}_\Gamma)^*)$ and $B = Q/J$. The four possible offset sets $\{s_1, s_2, s_3, 5\}$ yield the following monomials necessarily in $J \cap S$:
+\begin{itemize}
+\item $\{1,2,3,5\}$: $a^2$ ($1+1=2$), $ab$ ($1+2=3$), $b^2$ ($b^2 - ac$, since $2+2=1+3$), $bc$ ($2+3=5$), $c^2$ ($c^2 - az$, since $3+3=1+5$), leaving prefixes inside $P_1 = \{1, a, b, c, ac\}$.
+\item $\{1,2,4,5\}$: $a^2$ ($1+1=2$), $ac$ ($1+4=5$), $b^2$ ($2+2=4$), $bc$ ($bc - az$, since $2+4=1+5$), $c^3$ ($c^3 - bz^2$, since $3\cdot 4 = 2 + 2\cdot 5$), leaving prefixes inside $P_2 = \{1, a, b, c, ab, c^2\}$.
+\item $\{1,3,4,5\}$: $ab$ ($1+3=4$), $ac$ ($1+4=5$), $b^2$ ($b^2 - az$, since $3+3=1+5$), $c^2$ ($c^2 - bz$, since $4+4=3+5$), $a^3$ ($3\cdot 1 = 3$), leaving prefixes inside $P_3 = \{1, a, b, c, a^2, bc\}$.
+\item $\{2,3,4,5\}$: $a^2$ ($2+2=4$), $ab$ ($2+3=5$), $b^2$ ($b^2 - ac$, since $3+3=2+4$), $bc$ ($bc - az$, since $3+4=2+5$), $c^2$ ($c^2 - bz$, since $4+4=3+5$), leaving prefixes inside $P_4 = \{1, a, b, c, ac\}$.
+\end{itemize}
+(In each binomial $u - v$ above, both terms have equal degree and $v$ contains a strictly smaller last variable than $u$, so $u >_{\mathrm{degrevlex}} v$; each identity $s_i + s_j = s_\ell$ gives $a_i + a_j = m + a_\ell \in m + \Gamma$, and $3(m+1) = 2m + (m+3) \in m + \Gamma$, putting the corresponding monomial directly into $(\overline{I}_\Gamma)^*$.)
+
+Let $B = \bigoplus_{d \ge 0} B_d z^d$ be the decomposition by $z$-degree, where $B_d = S/J_d$ with monomial ideals $J_0 \subseteq J_1 \subseteq \cdots$ and $B_d = 0$ for $d \gg 0$ (as $B$ has finite length $m$). The order ideal of standard monomials of $B_0 = S/J_0$ contains $\{1, a, b, c\}$ (since $(\overline{I}_\Gamma)^* \subseteq \mm_Q^2$) and is contained in one of the sets $P_1, P_2, P_3, P_4$, so $\dim_\kk B_0 \le 6$. Moreover, inspecting all $12$ downward-closed subsets $\mathcal{O}$ with $\{1, a, b, c\} \subseteq \mathcal{O} \subseteq P_t$ shows directly that $\mu(J_0) = b_1^S(B_0) \le 6$:
+\begin{itemize}
+\item inside $P_1 = P_4$: $\{1,a,b,c\}$ gives $\mu((a,b,c)^2) = 6$; adding $ac$ gives $\mu(a^2,ab,b^2,bc,c^2) = 5$.
+\item inside $P_2$: $\{1,a,b,c\}$ gives $6$; adding $ab$ gives $(a^2,ac,b^2,bc,c^2)$ ($\mu = 5$); adding $c^2$ gives $(a^2,ab,ac,b^2,bc,c^3)$ ($\mu = 6$); adding both gives $(a^2,ac,b^2,bc,c^3)$ ($\mu = 5$).
+\item inside $P_3$: $\{1,a,b,c\}$ gives $6$; adding $a^2$ gives $(ab,ac,b^2,bc,c^2,a^3)$ ($\mu = 6$); adding $bc$ gives $(a^2,ab,ac,b^2,c^2)$ ($\mu = 5$); adding both gives $(ab,ac,b^2,c^2,a^3)$ ($\mu = 5$).
+\end{itemize}
+Now decompose the Koszul complex $K_\bullet(a, b, c, z; B)$ by $z$-degree $d \ge 0$. At $d = 0$, the summand is $K_\bullet(a, b, c; B_0)$. For each $d \ge 1$, the summand is the mapping cone $\Cone(f_d)$ of the multiplication map $f_d : K_\bullet(a,b,c; B_{d-1}) \xrightarrow{\cdot z} K_\bullet(a,b,c; B_d)$. Because $J_{d-1} \subseteq J_d$, the map $B_{d-1} \twoheadrightarrow B_d$ is surjective with kernel $K_{d-1} := J_d / J_{d-1}$. Setting $N_d = K_\bullet(a, b, c; K_{d-1})$ and $D_d = K_\bullet(a, b, c; B_d)$, there is a short exact sequence of chain complexes
+\[0 \to N_d[1] \xrightarrow{\;x \mapsto (x, 0)\;} \Cone(f_d) \to \Cone(\mathrm{id}_{D_d}) \to 0.\]
+Since $\Cone(\mathrm{id}_{D_d})$ is contractible, $H_i(\Cone(f_d)) \cong H_{i-1}(N_d)$ for every $i \ge 1$. Summing over all $d \ge 0$ yields
+\[b_i^Q(B) = b_i^S(B_0) + \sum_{d \ge 1} b_{i-1}^S(K_{d-1}) \qquad (i \ge 1).\]
+For any finite-dimensional $S$-module $V$, $\dim_\kk K_j(a, b, c; V) = \binom{3}{j}\dim_\kk V$ implies $b_j^S(V) \le \binom{3}{j}\dim_\kk V$ (with $b_4^S(V) = 0$). Since $\sum_{d \ge 1} \dim_\kk K_{d-1} = \sum_{d \ge 1}(\dim_\kk B_{d-1} - \dim_\kk B_d) = \dim_\kk B_0 \le 6$ and $b_1^S(B_0) \le 6$, we obtain
+\begin{align*}
+b_1^Q(B) &\le 6 + \tbinom{3}{0}\cdot 6 = 12 < 15, &
+b_2^Q(B) &\le \tbinom{3}{2}\cdot 6 + \tbinom{3}{1}\cdot 6 = 36 < 40,\\
+b_3^Q(B) &\le \tbinom{3}{3}\cdot 6 + \tbinom{3}{2}\cdot 6 = 24 < 45, &
+b_4^Q(B) &\le 0 + \tbinom{3}{3}\cdot 6 = 6 < 24.
+\end{align*}
+By Lemma~\ref{lem:reduction}(c), $(b_1, b_2, b_3, b_4)(R_\Gamma) \le (12, 36, 24, 6) < (15, 40, 45, 24)$ holds for every $5$-generated numerical semigroup of width $5$ and every field $\kk$ (including the same strict bound on $b_i(\gr_{\mm}(\overline{R}_\Gamma))$).
+
+\emph{Range $w = 4$.} Here $\Gamma = \langle m, m+1, m+2, m+3, m+4\rangle$ with $m \ge 5$. Write $m = 4q + r$ ($q \ge 1$, $r \in \{1, 2, 3, 4\}$). By Proposition~\ref{prop:arith}(a), if $r = 1$ then $b_i(R_\Gamma) = b_i(\gr_{\mm}(\overline{R}_\Gamma)) = i\binom{5}{i+1}$ for all $i \in \{1, 2, 3, 4\}$, giving $(10, 20, 15, 4)$. If $r \in \{2, 3, 4\}$, Proposition~\ref{prop:arith}(b) bounds $b_i(R_\Gamma) \le b_i(\gr_{\mm}(\overline{R}_\Gamma)) \le b_i^Q(Q/J_{4,r}(1))$, where
+\begin{align*}
+J_{4,2}(1) &= (y_1, y_2, y_3)^2 + (y_2 y_4, y_3 y_4, y_4^2),\\
+J_{4,3}(1) &= (y_1, y_2, y_3)^2 + (y_3 y_4, y_4^2),\\
+J_{4,4}(1) &= (y_1, y_2, y_3)^2 + (y_4^2).
+\end{align*}
+All three ideals have torsion-free integral Koszul homology (by total unimodularity above, and verified by $\ZZ$-Smith normal form in \texttt{scripts/verify\_zero\_float.py}), with positive quotient Betti vectors $(9, 17, 12, 3)$, $(8, 15, 11, 3)$, and $(7, 14, 11, 3)$ for $r = 2, 3, 4$, respectively, all strictly below $(10, 20, 15, 4)$ over every field $\kk$. (For $i \ge 5$, $b_i(R_\Gamma) = 0$ since $\pdim_P(R_\Gamma) = 4$.)
+\end{proof}
+
+\appendix
+
+\section{Explicit Counterexamples and Companion Verification Artifacts}\label{app:verify}
+
+\subsection{Explicit Lexsegment Counterexamples}\label{app:cex}
+
+For $(n, w) = (3, 3)$, the ideal
+\[L_{3,3} = (x_1^2, x_1 x_2, x_1 x_3, x_2^3, x_2^2 x_3, x_2 x_3^2, x_3^3)\]
+has standard monomials $\{1, x_1, x_2, x_3, x_2^2, x_2 x_3, x_3^2\}$, $\HS(S/L_{3,3}, d) = (1, 4, 7, 7, \ldots)$, $(M_0, M_1, M_2) = (1, 2, 4)$, and $(b_1, b_2, b_3)(S/L_{3,3}) = (7, 10, 4) > (6, 8, 3)$.
+
+For $(n, w) = (4, 4)$, the ideal
+\[L_{4,4} = (x_1^2, x_1 x_2, x_1 x_3, x_1 x_4, x_2^2, x_2 x_3, x_2 x_4^2, x_3^3, x_3^2 x_4, x_3 x_4^2, x_4^3)\]
+has standard monomials of degree $\le 1$ together with $\{x_2 x_4, x_3^2, x_3 x_4, x_4^2\}$, $\HS(S/L_{4,4}, d) = (1, 5, 9, 9, \ldots)$, $(M_0, M_1, M_2, M_3) = (1, 2, 3, 5)$, and $(b_1, b_2, b_3, b_4)(S/L_{4,4}) = (11, 23, 18, 5) > (10, 20, 15, 4)$.
+
+For $(n, w) = (4, 5)$, $L_{4,5}$ is minimally generated by the $16$ exponent vectors
+\begin{gather*}
+(2,0,0,0),\ (1,1,0,0),\ (1,0,1,0),\ (1,0,0,1),\ (0,3,0,0),\ (0,2,1,0),\ (0,2,0,1),\ (0,1,2,0),\\
+(0,1,1,1),\ (0,1,0,3),\ (0,0,5,0),\ (0,0,4,2),\ (0,0,3,4),\ (0,0,2,6),\ (0,0,1,8),\ (0,0,0,10),
+\end{gather*}
+with $\HF = (1, 4, 6, 5, 5, 5, 4, 3, 2, 1, 0, \ldots)$,
+$\HS = (1, 5, 11, 16, 21, 26, 30, 33, 35, 36, 36, \ldots)$,
+$(M_0, M_1, M_2, M_3) = (1, 2, 4, 9)$, and $(b_1, b_2, b_3, b_4)(S/L_{4,5}) = (16, 37, 31, 9)$ (exceeding $(15, 40, 45, 24)$ at $b_1 = 16 > 15$).
+
+\subsection{Companion Verification Layers (Ancillary to Sections~2 to~6)}
+
+Every proof in Sections~2 to~6 is self-contained with complete in-text tables. The accompanying public repository provides four reproducible verification layers:
+\begin{enumerate}
+\item \textbf{Exact integer and rational verifier (\texttt{scripts/verify\_zero\_float.py}):} Contains zero floating-point literals, zero \texttt{float()} calls, and zero calls to transcendental \texttt{math} functions (the only \texttt{ast.Div} nodes are three \texttt{Path} joins and one exact \texttt{Fraction} division). It checks:
+\begin{itemize}
+\item Theorem~\ref{thm:uniform} for $3 \le w \le 16$ via exact ceiling roots ($Q = 10^{12}$, $3\ee > 813/100$), plus exact rational Taylor bounds $271/100 < \ee < 272/100$, $\ee^{2.09} < 81/10 < 3\ee$, and $16 < \ee^{2.8}$.
+\item Theorem~\ref{thm:fixede} Table~\ref{tab:thresholds} for $e = 4, \ldots, 10$: two-sided rational root certification of $W_{\mathrm{cf}}(e)$ ($Q = 10^8$, ceiling root succeeds at $W_{\mathrm{cf}}$, floor root fails at $W_{\mathrm{cf}} - 1$) and full scan of the capped recurrence $U_k$ across $[e - 1, W_{\mathrm{cf}}(e)]$.
+\item Theorem~\ref{thm:e4} for $4 \le w \le 200$ and all admissible $\alpha \in [2, T_3(w)]$.
+\item Theorem~\ref{thm:e5}: exhaustive DFS over relaxed non-increasing sequences for $6 \le w \le 10$, verification of all $12$ order ideals ($\mu(J_0) \le 6$) in the $\mathrm{degrevlex}$ proof for $w = 5$, and optional sharper $\mathrm{degrevlex}$ template checks (\texttt{data/e5\_w5\_certs.json}) yielding $(b_1, b_2, b_3, b_4) \le (11, 24, 20, 6)$ for all $20$ classes ($q \ge 3$) and all $40$ cases $6 \le m \le 15$.
+\item Proposition~\ref{prop:arith}: exact $\ZZ$-Smith normal form homology for $J_{w,r}(1)$ ($w = 3, 4$) and exact $\QQ$-Ap\'ery Koszul homology for $e = 4, w = 3$ ($4 \le m \le 16$) and $e = 5, w = 4$ ($5 \le m \le 15$).
+\item All three counterexamples $L_{3,3}$, $L_{4,4}$, $L_{4,5}$ (minimality, Artinianness, lexsegment property, $\HS$ bound, and exact $\ZZ$-Smith normal form homology).
+\end{itemize}
+\item \textbf{High-precision numerical cross-check (\texttt{scripts/hp\_check.py}):} Uses $50$-digit \texttt{mpmath} arithmetic solely for display values and independent numerical sanity checks (not as proof steps), e.g., minimum logarithmic margin of~\eqref{eq:log-ineq} on $3 \le w \le 200$ is $2.551758689$ at $w = 5$; at $w = 10000$, $F(10000) \approx 51.581186$ versus $\sqrt{20000}\ln(3\ee) \approx 296.7886$.
+\item \textbf{Adversarial test suite (\texttt{tests/test\_all.py}):} Runs under \texttt{pytest -W error}, including random Artinian lexsegment stress tests of Theorem~\ref{thm:master}(a),(b),(c).
+\item \textbf{Pure-\texttt{Init} Lean~4.36.0 companion library (\texttt{lean/}):} Compiles with \texttt{warningAsError = true} and contains $25$ declarations audited in \texttt{lean/AuditAxioms.lean} (Table~\ref{tab:lean}), each depending only on a subset of $\{\mathrm{propext}, \mathrm{Classical.choice}, \mathrm{Quot.sound}\}$. These formalize combinatorial, arithmetic, and finite-range lemmas supporting the main text; they do \emph{not} formalize the commutative-algebraic reductions (Lemma~\ref{lem:reduction}, the Eliahou and Kervaire theorem, or LCM-lattice invariance).
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Summary of the $25$ declarations audited in \texttt{lean/AuditAxioms.lean} (Pure-\texttt{Init} Lean~4.36.0). Full source types reside in \texttt{lean/HerzogStamate/*.lean}.}
+\label{tab:lean}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Declaration (\texttt{HerzogStamate.*}) & Actual scope formalized & Axioms reported \\
+\midrule
+\texttt{hockey\_stick} & Sum $\sum_{k=0}^m \binom{k}{j} = \binom{m+1}{j+1}$ over $\NN$ & \texttt{propext, Quot.sound} \\
+\texttt{sum\_binom\_one\_to\_pred\_le} & $\sum_{k=1}^{n-1}\binom{k}{j}\le\binom{n}{j+1}$ ($n \ge 1$) & \texttt{propext, Quot.sound} \\
+\texttt{iterated\_hyperplane\_bound} & Numerical sum bound $\le \binom{n}{i} M_{n-1}$ & \texttt{propext, Quot.sound} \\
+\texttt{discrete\_cauchy\_schwarz} & $(\sum l_s)^2 \le |l|\sum l_s^2$ over \texttt{List Int} & \texttt{propext, Classical.choice, Quot.sound} \\
+\texttt{master\_ellipse\_int} & Eq.~\eqref{eq:ellipse} from Cauchy and Schwarz over $\ZZ$ & \texttt{propext, Quot.sound} \\
+\texttt{master\_ellipse\_from\_list} & Eq.~\eqref{eq:ellipse} from \texttt{List Nat} simplicial bound & \texttt{propext, Classical.choice, Quot.sound} \\
+\texttt{pow\_le\_risingFact} & $t^r \le t(t+1)\cdots(t+r-1)$ over $\NN$ & none \\
+\texttt{t1\_pow\_le\_fact\_mul\_w} & $t_1^{r-1} \le r!\,w$ ($r, t_1, w \ge 1$) & \texttt{propext, Quot.sound} \\
+\texttt{holder\_exponent\_telescope} & Cross-multiplied telescoping identity over $\NN$ & \texttt{propext, Quot.sound} \\
+\texttt{holder\_recurrence\_exact} & Associativity helper for exponent recurrence & \texttt{propext} \\
+\texttt{scaledHarmonicSq\_le} & $n\,(n!)^2 H_n^{(2)} \le (2n-1)(n!)^2$ ($n \ge 1$) & \texttt{propext, Quot.sound} \\
+\texttt{harmonic\_sq\_lt\_two} & $(n!)^2 H_n^{(2)} < 2(n!)^2$ ($n \ge 1$) & \texttt{propext, Classical.choice, Quot.sound} \\
+\texttt{e4\_alpha\_sq\_bound} & $(\alpha+1)^2 \le 6w + 4$ ($\alpha \ge 2, w \ge 1$) & \texttt{propext, Quot.sound} \\
+\texttt{e4\_alpha\_le\_half\_w} & $2\alpha \le w$ ($w \ge 26$) & \texttt{propext, Quot.sound} \\
+\texttt{checkE4\_4\_to\_25} & Square-root-free radicand check ($4 \le w \le 25$) & none \\
+\texttt{ell\_lt\_of\_rad\_lt\_sq} & Signed radicand comparison giving $\ell < T$ & \texttt{propext, Quot.sound} \\
+\texttt{e4\_ellipse\_strict\_ge26} & Eq.~\eqref{eq:e4-strict} from~\eqref{eq:ellipse} ($w \ge 26$) & \texttt{propext, Quot.sound} \\
+\texttt{e4\_ellipse\_strict\_all\_w} & Eq.~\eqref{eq:e4-strict} from~\eqref{eq:ellipse} ($w \ge 4$) & \texttt{propext, Quot.sound} \\
+\texttt{e4\_w3\_counterexample} & Arithmetic identities for $L_{3,3}$ & none \\
+\texttt{e5\_w5\_lex\_counterexample} & Arithmetic identities for $L_{4,5}$ & none \\
+\texttt{arith\_equality\_targets} & Numerical targets for $e = 4, 5$ & none \\
+\texttt{e5\_w5\_exponent\_order\_invariant} & $0<1<q{-}1<q<q{+}1<q{+}2$ ($q \ge 3$) & \texttt{propext, Classical.choice, Quot.sound} \\
+\texttt{succ\_mul\_binom\_succ} & $(k+1)\binom{m}{k+1} = (m-k)\binom{m}{k}$ over $\NN$ & \texttt{propext, Quot.sound} \\
+\texttt{checkE5\_11\_to\_40} & Capped H\"older/ellipse check ($11 \le w \le 40$) & none \\
+\texttt{checkE5\_6\_to\_10} & Ellipse check for Table~\ref{tab:e5-small} triples & none \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{10}
 
 \bibitem{Bigatti1993}
 A.~M.~Bigatti, \emph{Upper bounds for the Betti numbers of a given Hilbert function}, Comm. Algebra \textbf{21} (1993), no.~7, 2317-2334.
@@ -523,13 +637,16 @@ A.~M.~Bigatti, \emph{Upper bounds for the Betti numbers of a given Hilbert funct
 H.~Bresinsky, \emph{On prime ideals with generic zero $x_i = t^{n_i}$}, Proc. Amer. Math. Soc. \textbf{47} (1975), 329-332.
 
 \bibitem{CMS2024}
-G.~Caviglia, A.~Moscariello, and A.~Sammartano, \emph{Bounds for syzygies of numerical semigroup rings}, Proc. Amer. Math. Soc. \textbf{152} (2024), no.~9, 3665-3678.
+G.~Caviglia, A.~Moscariello, and A.~Sammartano, \emph{Bounds for syzygies of monomial curves}, Proc. Amer. Math. Soc. \textbf{152} (2024), no.~9, 3665-3678.
 
 \bibitem{EliahouKervaire1990}
 S.~Eliahou and M.~Kervaire, \emph{Minimal resolutions of some monomial ideals}, J. Algebra \textbf{129} (1990), no.~1, 1-25.
 
 \bibitem{GPW1999}
 V.~Gasharov, I.~Peeva, and V.~Welker, \emph{The lcm-lattice in monomial resolutions}, Math. Res. Lett. \textbf{6} (1999), no.~5-6, 521-532.
+
+\bibitem{GSS2013}
+P.~Gimenez, I.~Sengupta, and H.~Srinivasan, \emph{Minimal graded free resolutions for monomial curves defined by arithmetic sequences}, J. Algebra \textbf{388} (2013), 294-310.
 
 \bibitem{Herzog1970}
 J.~Herzog, \emph{Generators and relations of abelian semigroups and semigroup rings}, Manuscripta Math. \textbf{3} (1970), 175-193.
@@ -538,10 +655,10 @@ J.~Herzog, \emph{Generators and relations of abelian semigroups and semigroup ri
 J.~Herzog and D.~I.~Stamate, \emph{On the defining equations of the tangent cone of a numerical semigroup ring}, J. Algebra \textbf{418} (2014), 8-28.
 
 \bibitem{Hulett1993}
-H.~A.~Hulett, \emph{Maximum Betti numbers of homogeneous ideals with a given Hilbert function}, Comm. Algebra \textbf{21} (1993), no.~7, 2335-2340.
+H.~A.~Hulett, \emph{Maximum Betti numbers of homogeneous ideals with a given Hilbert function}, Comm. Algebra \textbf{21} (1993), no.~7, 2335-2350.
 
 \bibitem{MS2026}
-A.~Moscariello and A.~Sammartano, \emph{Syzygies of numerical semigroup rings}, survey preprint, arXiv:2406.00790 (updated September 28, 2026).
+A.~Moscariello and A.~Sammartano, \emph{Open problems on relations of numerical semigroups}, survey preprint, arXiv:2406.00790 (updated September 28, 2026).
 
 \bibitem{Pardue1996}
 K.~Pardue, \emph{Deformation classes of graded modules and maximal Betti numbers}, Illinois J. Math. \textbf{40} (1996), no.~4, 564-585.
